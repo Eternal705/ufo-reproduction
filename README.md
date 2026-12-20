@@ -10,10 +10,14 @@ This repository records an independent re-run of the paper's grokking experiment
 | # | experiment | reference (H100) | this repo (CPU) |
 |---|---|---|---|
 | 2 | seed01 · intercomponent/MLP · learned selective UFO · WD 0.03 | grok @ 31,000 | **grok @ 37,000** |
-| 3 | seed01 · intercomponent/MLP · fixed random UFO · WD 0.03 | grok @ 34,000 | running |
+| 3 | seed01 · intercomponent/MLP · fixed random UFO · WD 0.03 | grok @ 34,000 | **grok @ 27,000** |
 | 1 | seed01 · no UFO · WD 0.03 | grok @ 98,000 | planned |
 
 Reference 8-seed ranges (WD 0.03, intercomponent/MLP): learned UFO 18,000–64,000; no UFO 79,000–126,000.
+
+## First finding
+
+On this seed and condition, the **fixed random organizer grokked faster (27,000) than the learned, selectively-updated one (37,000)**. In the authors' H100 reference the order is reversed but close (34,000 vs 31,000). Together with the 8-seed medians in `notes/` (42,000 fixed vs 32,000 learned), this supports the external critique that in the intercomponent-MLP condition the active ingredient is the low-dimensional compressibility pressure itself, not a learned model of good representation. The intracomponent-MLP condition in the reference data behaves differently (fixed random does not help there), so the claim is condition-dependent. One seed; no claim beyond that.
 
 ## Environment
 
