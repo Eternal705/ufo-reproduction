@@ -1,0 +1,26 @@
+step=    0  div_val= 99.21  div_train=100.00  add_train=  1.13  add_val=  0.89
+step=    5  div_val= 99.01  div_train=100.00  add_train=  1.11  add_val=  0.94
+step=   10  div_val= 97.62  div_train=100.00  add_train=  1.15  add_val=  0.87
+step=   15  div_val= 86.23  div_train= 98.35  add_train=  1.04  add_val=  0.83
+step=   20  div_val= 67.14  div_train= 86.73  add_train=  1.06  add_val=  0.85
+step=   25  div_val= 53.74  div_train= 74.40  add_train=  1.13  add_val=  0.74
+step=   30  div_val= 44.87  div_train= 64.43  add_train=  1.11  add_val=  0.70
+step=   35  div_val= 36.92  div_train= 54.32  add_train=  1.45  add_val=  0.70
+step=   40  div_val= 30.99  div_train= 45.30  add_train=  1.36  add_val=  0.64
+step=   45  div_val= 28.11  div_train= 40.06  add_train=  1.40  add_val=  0.70
+step=   50  div_val= 24.83  div_train= 36.23  add_train=  1.40  add_val=  0.74
+step=   55  div_val= 21.65  div_train= 32.45  add_train=  1.49  add_val=  0.70
+step=   60  div_val= 19.74  div_train= 29.34  add_train=  1.36  add_val=  0.66
+step=   65  div_val= 18.17  div_train= 26.65  add_train=  1.34  add_val=  0.64
+step=   70  div_val= 16.86  div_train= 23.63  add_train=  1.40  add_val=  0.74
+step=   75  div_val= 15.57  div_train= 22.42  add_train=  1.21  add_val=  0.85
+step=   80  div_val= 15.01  div_train= 21.69  add_train=  1.21  add_val=  0.89
+step=   85  div_val= 13.87  div_train= 20.27  add_train=  1.30  add_val=  0.98
+step=   90  div_val= 13.90  div_train= 20.12  add_train=  1.21  add_val=  0.91
+step=   95  div_val= 13.85  div_train= 20.00  add_train=  1.15  add_val=  0.91
+step=  100  div_val= 13.42  div_train= 19.46  add_train=  1.25  add_val=  0.94
+step=  125  div_val= 11.66  div_train= 18.54  add_train=  1.21  add_val=  0.85
+step=  150  div_val= 12.07  div_train= 19.03  add_train=  1.19  add_val=  0.91
+step=  175  div_val= 11.79  div_train= 17.55  add_train=  1.45  add_val=  0.68
+step=  200  div_val= 11.88  div_train= 18.26  add_train=  1.32  add_val=  0.64
+wrote results/probe_forgetting_seed01-scheduled_lr0.1_pseed1.csv
