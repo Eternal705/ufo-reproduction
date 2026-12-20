@@ -11,13 +11,25 @@ This repository records an independent re-run of the paper's grokking experiment
 |---|---|---|---|
 | 2 | seed01 · intercomponent/MLP · learned selective UFO · WD 0.03 | grok @ 31,000 | **grok @ 37,000** |
 | 3 | seed01 · intercomponent/MLP · fixed random UFO · WD 0.03 | grok @ 34,000 | **grok @ 27,000** |
-| 1 | seed01 · no UFO · WD 0.03 | grok @ 98,000 | planned |
+| 1 | seed01 · no UFO · WD 0.03 | grok @ 98,000 | **grok @ 84,000** |
 
 Reference 8-seed ranges (WD 0.03, intercomponent/MLP): learned UFO 18,000–64,000; no UFO 79,000–126,000.
 
 ## First finding
 
 On this seed and condition, the **fixed random organizer grokked faster (27,000) than the learned, selectively-updated one (37,000)**. In the authors' H100 reference the order is reversed but close (34,000 vs 31,000). Together with the 8-seed medians in `notes/` (42,000 fixed vs 32,000 learned), this supports the external critique that in the intercomponent-MLP condition the active ingredient is the low-dimensional compressibility pressure itself, not a learned model of good representation. The intracomponent-MLP condition in the reference data behaves differently (fixed random does not help there), so the claim is condition-dependent. One seed; no claim beyond that.
+
+## Second finding: a behavioral probe separates the three networks, but tracks training length, not the paper's hypothesis
+
+`scripts/probe_forgetting.py` fine-tunes each grokked network on modular addition at lr/10 and records how fast division accuracy decays (no internals inspected). Half-life = first step below 50% division accuracy, over three probe seeds:
+
+| network | grok step | half-life |
+|---|---|---|
+| learned selective UFO | 37,000 | 30 / 30 / 30 |
+| fixed random UFO | 27,000 | 55 / 60 / 50 |
+| no UFO | 84,000 | 75 / 75 / 70 |
+
+The ordering is stable and is the reverse of what "UFOs produce more robust (unified, factored) representations" would predict; it coincides with the ordering of training length. The probe is therefore confounded with how long each network trained under weight decay after converging. Next step: continue the UFO networks to equal total steps and re-probe. See `notes/forgetting_probe.md`.
 
 ## Environment
 

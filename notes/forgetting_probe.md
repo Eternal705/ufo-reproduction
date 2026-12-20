@@ -25,3 +25,18 @@ The network trained with the **fixed random** organizer forgets about 2× more s
 - It shows that a purely behavioral probe can separate two networks with identical task outputs (both at 99% division accuracy) and identical architecture. That is the calibration property we wanted from an outside-the-network measure.
 - It does **not** yet show what the probe measures: forgetting speed depends on the geometry of the solution (flatness, weight norm, how many parameters division occupies) as well as on how "factored" the representation is. The two networks also differ in training length (27k vs 37k steps). Separating these is the next step.
 - One network seed. No claim about the paper's other conditions (intracomponent, attention, no weight decay).
+
+## Update: all three conditions (seed 1, lr/10, probe seeds 0/1/2)
+
+| network | grok step | half-life | acc @ 50 | acc @ 100 |
+|---|---|---|---|---|
+| learned selective UFO | 37,000 | 30 / 30 / 30 | ~25% | ~13% |
+| fixed random UFO | 27,000 | 55 / 60 / 50 | ~50% | ~23% |
+| no UFO (baseline) | 84,000 | 75 / 75 / 70 | ~60% | ~38% |
+
+The baseline — trained longest, with no organizer — forgets most slowly. Forgetting resistance orders exactly as total training steps do. Two readings are possible and the current data cannot separate them:
+
+1. The probe measures consolidation under weight decay (longer training → flatter/more robust solution), not representation structure.
+2. The UFO pressure itself makes the grokked solution more fragile.
+
+To separate them: continue the two UFO networks (without changing their regularizer) to 84,000 total steps, then re-probe. If the ordering persists, (2) gains support and is a substantive finding about UFOs. If it flips, the probe is a training-length meter and a different perturbation is needed to see representation structure.
