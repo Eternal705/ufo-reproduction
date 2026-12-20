@@ -1,0 +1,44 @@
+# Independent CPU reproduction of "Are UFOs Real? Introducing Unified Factored Organizers"
+
+Paper: Sheppard, Albalak, Lehman & Stanley (Lila Sciences, 2026), [arXiv:2611.11862](https://arxiv.org/abs/2611.11862)
+Companion code: [`fl97inc/are-ufos-real`](https://github.com/fl97inc/are-ufos-real) @ `e1ee009`
+
+This repository records an independent re-run of the paper's grokking experiments on **commodity CPU hardware**, plus a re-analysis of the authors' own reference data. It is a small, honest, provenance-first replication: one seed at a time, every number traceable to a run log.
+
+## Status
+
+| # | experiment | reference (H100) | this repo (CPU) |
+|---|---|---|---|
+| 2 | seed01 · intercomponent/MLP · learned selective UFO · WD 0.03 | grok @ 31,000 | **grok @ 37,000** |
+| 3 | seed01 · intercomponent/MLP · fixed random UFO · WD 0.03 | grok @ 34,000 | running |
+| 1 | seed01 · no UFO · WD 0.03 | grok @ 98,000 | planned |
+
+Reference 8-seed ranges (WD 0.03, intercomponent/MLP): learned UFO 18,000–64,000; no UFO 79,000–126,000.
+
+## Environment
+
+- 2 vCPU, 7 GB RAM, no GPU
+- Python 3.12, PyTorch 2.13.0+cpu, numpy 2.5.1
+- ~80 ms/step (no UFO), ~90 ms/step (with UFO)
+
+## What was changed
+
+Nothing in the training dynamics. `patches/training_checkpoint_resume.patch` adds to `ufo/training.py`:
+
+- a checkpoint every 5,000 steps and exact resume (the batch stream is re-derived from its seed and skipped to the saved step; `scripts/test_resume.py` verifies that an interrupted-and-resumed run reproduces an uninterrupted run with zero weight difference);
+- export of final transformer (and UFO autoencoder) weights, so representations can be probed after training.
+
+## Layout
+
+- `results/` — per-run CSV (as written by the upstream code: seed, device, torch version, grok step) and the stdout log
+- `notes/reference_results_reanalysis.md` — 8-seed medians by treatment from the authors' `reference_results.csv`, and what they show about fixed-random vs learned vs non-selective organizers
+- `patches/` — the diff against upstream
+- `scripts/` — timing and resume tests
+
+## Why
+
+Two reasons. First, a six-week-old paper deserves an independent run on different hardware. Second, this is groundwork for a question the paper leaves open: **can representation quality (UFR vs FER) be detected from outside the network, without inspecting its internals?** The exported weights from the three conditions above are the calibration material for that question.
+
+## 日本語
+
+Lila Sciences の UFO 論文（2026-11）の grokking 実験を、GPU なしの CPU 環境で独立に再現した記録です。学習の中身は一切変えず、チェックポイント／正確な再開と、学習後の重み保存だけを差分として追加しています。seed 1 の学習 UFO 条件は CPU で 37,000 ステップで grok しました（参照 H100: 31,000、8 seed 範囲 18,000〜64,000）。`notes/` には著者の参照データ 144 本の再集計があり、固定ランダム organizer だけで加速の大半が出る条件と、出ない条件を分けて示しています。

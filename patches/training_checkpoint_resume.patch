@@ -1,0 +1,95 @@
+diff --git a/ufo/training.py b/ufo/training.py
+index c7c547a..58af681 100644
+--- a/ufo/training.py
++++ b/ufo/training.py
+@@ -123,7 +123,35 @@ def write_metrics(path: Path, rows: list[dict[str, object]]) -> None:
+         writer.writeheader()
+         writer.writerows(rows)
+ 
+-def train_experiment(config: ExperimentConfig, output_directory: str | Path = "results", device: str = "auto", max_steps: int | None = None) -> Path:
++# --- Added for independent reproduction (2026-12-21): checkpoint/resume and
++# --- final weight export. Training dynamics are unchanged: a resumed run
++# --- re-derives the batch stream from its seed and skips to the saved step.
++CHECKPOINT_EVERY_STEPS = 5_000
++
++def _checkpoint_path(output_directory: Path, config: ExperimentConfig) -> Path:
++    return output_directory / f"{experiment_name(config)}.ckpt.pt"
++
++def _save_checkpoint(path: Path, model, optimizer, ufo, step, rows, grok_step, latest_lambda, latest_ufo_loss) -> None:
++    state = {
++        "step": step,
++        "rows": rows,
++        "grok_step": grok_step,
++        "latest_lambda": latest_lambda,
++        "latest_ufo_loss": None if latest_ufo_loss is None else float(latest_ufo_loss.item()),
++        "model": model.state_dict(),
++        "optimizer": optimizer.state_dict(),
++    }
++    if ufo is not None:
++        state["ufo_autoencoder"] = ufo.autoencoder.state_dict()
++        state["ufo_optimizer"] = ufo.optimizer.state_dict()
++        state["ufo_completed_updates"] = ufo.completed_updates
++        state["ufo_extra"] = {k: v for k, v in vars(ufo).items() if isinstance(v, int) and k != "completed_updates"}
++    path.parent.mkdir(parents=True, exist_ok=True)
++    tmp = path.with_suffix(".tmp")
++    torch.save(state, tmp)
++    tmp.replace(path)
++
++def train_experiment(config: ExperimentConfig, output_directory: str | Path = "results", device: str = "auto", max_steps: int | None = None, resume: bool = True) -> Path:
+     resolved_device = resolve_device(device)
+     maximum_steps = config.max_steps if max_steps is None else max_steps
+     data = build_data(seed=config.data_seed)
+@@ -139,7 +167,30 @@ def train_experiment(config: ExperimentConfig, output_directory: str | Path = "r
+     last_evaluation_step = 0
+     latest_lambda = 0.0
+     latest_ufo_loss = None
+-    for inputs, target in batches:
++    checkpoint_path = _checkpoint_path(Path(output_directory), config)
++    skip_batches = 0
++    if resume and checkpoint_path.exists():
++        state = torch.load(checkpoint_path, map_location=resolved_device, weights_only=False)
++        model.load_state_dict(state["model"])
++        optimizer.load_state_dict(state["optimizer"])
++        if ufo is not None and "ufo_autoencoder" in state:
++            ufo.autoencoder.load_state_dict(state["ufo_autoencoder"])
++            ufo.optimizer.load_state_dict(state["ufo_optimizer"])
++            ufo.completed_updates = state["ufo_completed_updates"]
++            for k, v in state.get("ufo_extra", {}).items():
++                setattr(ufo, k, v)
++        step = state["step"]
++        rows = state["rows"]
++        grok_step = state["grok_step"]
++        latest_lambda = state["latest_lambda"]
++        latest_ufo_loss = None if state["latest_ufo_loss"] is None else torch.tensor(state["latest_ufo_loss"])
++        last_evaluation_step = step if rows and int(rows[-1]["step"]) == step else 0
++        skip_batches = step
++        print(f"{experiment_name(config)}: resuming from step {step}")
++    batch_iterator = iter(batches)
++    for _ in range(skip_batches):
++        next(batch_iterator)
++    for inputs, target in batch_iterator:
+         step += 1
+         current_learning_rate = float(optimizer.param_groups[0]["lr"])
+         optimizer.zero_grad(set_to_none=True)
+@@ -202,6 +253,9 @@ def train_experiment(config: ExperimentConfig, output_directory: str | Path = "r
+                 f"validation_accuracy={validation_accuracy:.2f}"
+             )
+ 
++        if step % CHECKPOINT_EVERY_STEPS == 0 and grok_step is None and step < maximum_steps:
++            _save_checkpoint(checkpoint_path, model, optimizer, ufo, step, rows, grok_step, latest_lambda, latest_ufo_loss)
++
+         if grok_step is not None or step >= maximum_steps:
+             break
+ 
+@@ -233,4 +287,11 @@ def train_experiment(config: ExperimentConfig, output_directory: str | Path = "r
+ 
+     path = (Path(output_directory) / f"{experiment_name(config)}.csv")
+     write_metrics(path, rows)
++    # Export final weights so representations can be probed after training.
++    weights = {"model": model.state_dict(), "step": step, "grok_step": grok_step, "metadata": metadata}
++    if ufo is not None:
++        weights["ufo_autoencoder"] = ufo.autoencoder.state_dict()
++    torch.save(weights, Path(output_directory) / f"{experiment_name(config)}.weights.pt")
++    if checkpoint_path.exists():
++        checkpoint_path.unlink()
+     return path
