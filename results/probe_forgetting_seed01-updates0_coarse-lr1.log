@@ -1,0 +1,17 @@
+step=    0  div_val= 99.18  div_train= 99.98  add_train=  1.06  add_val=  1.04
+step=  100  div_val=  1.22  div_train=  0.99  add_train=  1.19  add_val=  0.89
+step=  200  div_val=  1.33  div_train=  1.03  add_train=  1.21  add_val=  0.85
+step=  300  div_val=  0.99  div_train=  0.97  add_train=  1.17  add_val=  0.91
+step=  400  div_val=  0.97  div_train=  0.69  add_train=  1.28  add_val=  1.11
+step=  500  div_val=  1.57  div_train=  2.38  add_train=  3.25  add_val=  1.02
+step=  600  div_val=  2.00  div_train=  2.30  add_train=  6.40  add_val=  1.30
+step=  700  div_val=  2.58  div_train=  3.14  add_train= 15.31  add_val=  1.08
+step=  800  div_val=  2.73  div_train=  2.75  add_train= 26.06  add_val=  1.04
+step=  900  div_val=  2.28  div_train=  2.49  add_train= 37.76  add_val=  1.11
+step= 1000  div_val=  1.93  div_train=  2.36  add_train= 49.43  add_val=  1.13
+step= 1100  div_val=  1.78  div_train=  2.17  add_train= 63.63  add_val=  1.00
+step= 1200  div_val=  1.89  div_train=  2.13  add_train= 72.98  add_val=  0.98
+step= 1300  div_val=  1.78  div_train=  1.89  add_train= 79.29  add_val=  0.89
+step= 1400  div_val=  1.85  div_train=  2.13  add_train= 84.65  add_val=  0.87
+step= 1500  div_val=  1.95  div_train=  1.95  add_train= 90.41  add_val=  0.87
+step= 1600  div_val=  1.72  div_train=  2.00  add_train= 94.52  add_val=  0.81

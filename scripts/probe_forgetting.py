@@ -6,15 +6,18 @@ settings and no UFO, and record how fast division accuracy decays.
 Only input/output behavior and ordinary gradient training are used.
 
 Usage:
-  python probe_forgetting.py <repo_dir> <weights.pt> <out.csv> [steps] [eval_every] [seed]
+  python probe_forgetting.py <repo_dir> <weights.pt> <out.csv> [steps] [lr_scale] [seed]
+Evaluation is dense early (every 5 steps up to 100, every 25 up to 400, then every 100).
 """
 import csv, sys
 from pathlib import Path
 
 REPO = Path(sys.argv[1]); WEIGHTS = Path(sys.argv[2]); OUT = Path(sys.argv[3])
-STEPS = int(sys.argv[4]) if len(sys.argv) > 4 else 3000
-EVAL_EVERY = int(sys.argv[5]) if len(sys.argv) > 5 else 100
+STEPS = int(sys.argv[4]) if len(sys.argv) > 4 else 400
+LR_SCALE = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0
 SEED = int(sys.argv[6]) if len(sys.argv) > 6 else 0
+def eval_now(step):
+    return step <= 100 and step % 5 == 0 or step <= 400 and step % 25 == 0 or step % 100 == 0
 sys.path.insert(0, str(REPO))
 
 import numpy as np
@@ -60,7 +63,7 @@ def record(step):
         "source_run": WEIGHTS.stem.replace(".weights", ""),
         "source_grok_step": state["grok_step"],
         "treatment": meta["treatment"], "family": meta["family"], "modality": meta["modality"],
-        "weight_decay": meta["weight_decay"], "probe_seed": SEED, "probe_step": step,
+        "weight_decay": meta["weight_decay"], "probe_seed": SEED, "probe_lr_scale": LR_SCALE, "probe_step": step,
         "division_val_acc": accuracy(model, division.validation),
         "division_train_acc": accuracy(model, division.train),
         "addition_train_acc": accuracy(model, add_train),
@@ -76,8 +79,8 @@ for step in range(1, STEPS + 1):
     loss, _ = task_loss_and_accuracy(model(inputs), target)
     loss.backward()
     optimizer.step()
-    set_learning_rate(optimizer, learning_rate(step))  # same warmup/constant schedule as upstream
-    if step % EVAL_EVERY == 0:
+    set_learning_rate(optimizer, learning_rate(step) * LR_SCALE)  # upstream warmup/constant schedule, scaled
+    if eval_now(step):
         record(step)
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
