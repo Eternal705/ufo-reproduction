@@ -242,3 +242,15 @@ Grok steps on CPU: learned UFO 38,000 (reference 33,000), fixed UFO 44,000 (refe
 - Prediction 7 (mul longer than add for every network) fails again on the learned network (20 = 20); it holds for the fixed network on all three seeds.
 - Probe-seed reproducibility: all triples within 5, as on seeds 1 and 2.
 - Whether the plain network is the most robust at grok on seed 3 (prediction 1, now 1 for 2) is decided when its grok arrives.
+
+## Seed 2, control (b'): learned-UFO network released at grok (35k), continued to 81,000 steps
+
+| network (seed 2) | add | mul |
+|---|---|---|
+| learned UFO at grok (35k) | 55 / 55 / 55 | 40 / 40 / 40 |
+| learned UFO released, 81k | **40 / 40 / 40** | **40 / 40 / 40** |
+| fixed UFO released, 81k | 100 / 95 / 95 | >400 / >400 / >400 |
+
+- Releasing the learned organizer again does nothing for robustness (seed 1: 30 → 30; seed 2: 55 → 40). Prediction 5 ("learned released stays in the fragile band, ~80%") held on both seeds.
+- The asymmetry between the two organizers under release is therefore reproduced: same release protocol, same post-release training to the same step, and the fixed-organizer solution ends an order of magnitude more robust than the learned-organizer solution on both seeds (seed 1: >400 vs 30 under add; seed 2: >400 vs 40 under mul, 95–100 vs 40 under add).
+- This is the most consistent UFO-specific finding of the study: what the fixed random organizer builds becomes robust once the organizer is removed; what the learned organizer builds does not.
