@@ -1,0 +1,5 @@
+step=    0  div_val= 99.96  div_train= 99.98  add_train=  1.00  add_val=  1.06
+step=    5  div_val= 99.91  div_train= 99.98  add_train=  0.98  add_val=  1.11
+step=   10  div_val= 97.08  div_train= 98.45  add_train=  1.11  add_val=  1.28
+step=   15  div_val= 72.19  div_train= 76.68  add_train=  1.19  add_val=  1.13
+step=   20  div_val= 56.87  div_train= 62.84  add_train=  1.25  add_val=  0.94
