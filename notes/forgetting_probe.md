@@ -85,3 +85,44 @@ Switching the organizer off after grok does not merely bring the network back to
 Conclusion for the confound: the fragility of UFO-trained networks is caused by the organizer's pressure, not by post-grok training in general. Post-grok training *without* the organizer does the opposite — it makes the solution more robust. This is consistent with the continued-training view (Musat 2025: after memorization, weight decay keeps minimizing norm on the zero-loss manifold; Mirzadeh et al. 2020: flatter minima forget less), and it says the organizer keeps the network away from that flat region.
 
 Caveat: this is still seed 1 only, one probe family (modular addition, lr/10). The learned-UFO analogue of this control (experiment 2 with UFO off after grok) has not been run. Control (a) (no-UFO network continued to 140,000) is in progress and tests whether the no-UFO network also reaches the >400 band with more training.
+
+## Control (a): no-UFO network continued to 140,000 steps
+
+Experiment index 1 (seed 1), identical to the no-UFO run up to its grok step (84,000), then trained 56,000 more steps with nothing changed (validation accuracy 99.9% at 140,000). Probe: add task, lr/10, probe seeds 0/1/2 (`results/cont140k/`).
+
+| network | trained to | post-grok steps | half-life (probe seeds 0/1/2) | acc @ 200 |
+|---|---|---|---|---|
+| no UFO | 84,000 (grok) | 0 | 75 / 75 / 70 | ~0% |
+| **no UFO** | **140,000** | **56,000 (plain)** | **30 / 25 / 25** | **~2%** |
+| fixed UFO | 84,000 | 57,000 (UFO on) | 30 / 30 / 30 | ~0% |
+| fixed UFO | 84,000 | 57,000 (UFO off at grok) | >400 / 375 / >400 | ~60% |
+
+This rejects the reading I gave after control (b) ("post-grok training without the organizer makes the solution robust"). Plain post-grok training made the no-UFO network *less* robust (75 → 25–30), and it decays to ~2% (below the 1/97 ≈ 1% chance level is noise) within 50 probe steps. Two networks with the same number of post-grok plain-training steps — the no-UFO network and the released fixed-UFO network — sit at opposite ends of everything measured so far (25–30 vs >400).
+
+So the robust network of control (b) is robust because of what the organizer did *before* it was switched off, not because of the plain training after. Putting the four 84k-class networks side by side:
+
+- organizer never present → 75 at grok, 25–30 after more training
+- organizer present throughout → 30–40
+- organizer present until grok, then removed → >400
+
+The organizer's pressure holds the network in a fragile state; its history leaves the network in a basin from which, once released, it becomes an order of magnitude more robust than plain training ever reaches. Whether this is a property of the factoring the organizer induced (the paper's claim) or of some other feature of that basin is exactly the question the probe was meant to let us ask without looking inside.
+
+### Weight norms (confound check, not part of the probe)
+
+`scripts/weight_norms.py`. Weight decay 0.03 applies to every parameter. The output layer dominates:
+
+| network | `output.weight` norm | `blocks.1.ffn_norm` weight / bias | total |
+|---|---|---|---|
+| no UFO, 84k | 528 | 68 / 64 | 539 |
+| no UFO, 140k | 1001 | 91 / 90 | 1011 |
+| fixed UFO on, 84k | 25 | 14 / 0.4 | 77 |
+| fixed UFO off at grok, 84k | 297 | 81 / 79 | 321 |
+| learned UFO on, 84k | (similar to fixed on) | | 74 |
+
+Plain training keeps growing the logit scale after grok (528 → 1001) and the network becomes more fragile as it does; the organizer keeps the logit scale small (25) and the network is fragile anyway; the released network sits in between (297) and is the most robust. Logit scale alone therefore does not order the half-lives, which is some evidence that the probe is not simply a logit-scale meter — but it is also a warning that the probe's reading depends on the training regime in ways a single "quality" number should not.
+
+### What the probe can and cannot be, after controls (a) and (b)
+
+The half-life ordering changes with training history in ways that no single ordering of the three *treatments* captures. As a ruler for "representation quality" it is not regime-invariant (open question 4). As an instrument for *this* experiment it did its job: it separated five networks with identical validation accuracy into three distinct bands, reproducibly across probe seeds, without looking inside any of them, and it exposed that the organizer's effect has two parts with opposite signs (pressure: fragile; history: robust).
+
+Still pending: the learned-UFO analogue of control (b) (experiment 2 with UFO off at grok, running), the compatibility-variation probes (mul, divshift), and any second training seed.
