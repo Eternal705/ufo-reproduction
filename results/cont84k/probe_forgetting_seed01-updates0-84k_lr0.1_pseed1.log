@@ -13,3 +13,4 @@ step=   55  div_val= 27.86  div_train= 29.62  add_train=  1.02  add_val=  0.98
 step=   60  div_val= 23.78  div_train= 24.57  add_train=  1.13  add_val=  1.04
 step=   65  div_val= 21.03  div_train= 21.65  add_train=  1.17  add_val=  1.02
 step=   70  div_val= 19.31  div_train= 19.82  add_train=  1.04  add_val=  1.17
+step=   75  div_val= 16.73  div_train= 17.44  add_train=  0.96  add_val=  1.00
