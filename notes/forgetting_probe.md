@@ -118,6 +118,7 @@ The organizer's pressure holds the network in a fragile state; its history leave
 | fixed UFO on, 84k | 25 | 14 / 0.4 | 77 |
 | fixed UFO off at grok, 84k | 297 | 81 / 79 | 321 |
 | learned UFO on, 84k | (similar to fixed on) | | 74 |
+| learned UFO off at grok, 84k | 415 | 81 / 84 | 435 |
 
 Plain training keeps growing the logit scale after grok (528 → 1001) and the network becomes more fragile as it does; the organizer keeps the logit scale small (25) and the network is fragile anyway; the released network sits in between (297) and is the most robust. Logit scale alone therefore does not order the half-lives, which is some evidence that the probe is not simply a logit-scale meter — but it is also a warning that the probe's reading depends on the training regime in ways a single "quality" number should not.
 
@@ -125,4 +126,34 @@ Plain training keeps growing the logit scale after grok (528 → 1001) and the n
 
 The half-life ordering changes with training history in ways that no single ordering of the three *treatments* captures. As a ruler for "representation quality" it is not regime-invariant (open question 4). As an instrument for *this* experiment it did its job: it separated five networks with identical validation accuracy into three distinct bands, reproducibly across probe seeds, without looking inside any of them, and it exposed that the organizer's effect has two parts with opposite signs (pressure: fragile; history: robust).
 
-Still pending: the learned-UFO analogue of control (b) (experiment 2 with UFO off at grok, running), the compatibility-variation probes (mul, divshift), and any second training seed.
+Still pending at the time of writing: the learned-UFO analogue of control (b), the compatibility-variation probes (mul, divshift), and any second training seed. The first of these is below.
+
+## Control (b'): learned-UFO network, UFO loss switched off at grok, continued to 84,000 steps
+
+Same procedure as control (b), applied to the learned-UFO run (experiment index 2, seed 1; grok at 37,000; UFO off from there; 47,000 steps of plain training; validation accuracy 99.9% at 84,000). Probe: add task, lr/10, probe seeds 0/1/2 (`results/cont84k_ufooff/probe_forgetting_seed01-scheduled-ufooff-84k_*`).
+
+| network | trained to | UFO after grok | half-life (probe seeds 0/1/2) | acc @ 200 |
+|---|---|---|---|---|
+| learned UFO | 37,000 (grok) | — | 30 / 30 / 30 | ~0% |
+| learned UFO | 84,000 | on | 40 / 40 / 40 | ~0% |
+| **learned UFO** | **84,000** | **off** | **30 / 30 / 30** | **~2%** |
+| fixed UFO | 84,000 | off | >400 / 375 / >400 | ~60% |
+
+The release effect does not transfer. Switched off at grok and trained plainly for 47,000 steps, the learned-UFO network ends in the fragile band (30), the same place it was at grok and essentially where it was with the organizer left on (40). The fixed-UFO network, treated identically, ends at >400.
+
+This narrows the "history" finding of control (a)/(b). It is not "an organizer's history leaves the network in a robust basin"; it is specifically the *fixed random* organizer's history that does. The learned organizer — the one the paper treats as the main method — accelerates grok (37k vs 84k) and leaves the network fragile under every condition tried: at grok, with the organizer kept on, and with it removed. Its weight norms after release (`output.weight` 415, total 435) are close to the released fixed-UFO network's (297 / 321), so again logit scale does not explain the gap.
+
+Two readings are open, and the probe alone cannot pick between them:
+
+1. The fixed organizer, being a frozen random projection, imposes a constraint the network cannot adapt to; the solution it forces is genuinely different (and, once the constraint is lifted, lands in a flatter region). The learned organizer co-adapts with the network and ends up constraining it much less, so its solution is closer to — and as fragile as — a heavily trained plain network.
+2. The result is particular to seed 1 or to the scheduled-quantile schedule (`q0p25to0p1`), and a second training seed would move it.
+
+Either way, the pattern "fixed organizer: fragile under pressure, robust after release; learned organizer: fragile throughout" is now the sharpest behavioral difference between the two treatments that this reproduction has found, and it is the opposite of the paper's ranking (learned UFO best). The openinterpretability note that a fixed random organizer carries most of the paper's gain (issue #8941) points the same way.
+
+Updated four-way (now five-way) comparison of 84k-class networks, add probe, lr/10:
+
+- organizer never present → 75 at grok, 25–30 after 56k more steps
+- learned organizer, kept on → 40; removed at grok → 30
+- fixed organizer, kept on → 30; removed at grok → >400
+
+Remaining: compatibility-variation probes (mul, divshift) on all of these, and a second training seed.
