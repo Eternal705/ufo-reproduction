@@ -46,6 +46,8 @@ train_grok $IDX_SCHED "$N_SCHED"; probe "results/$N_SCHED.weights.pt" "${S}-sche
 train_grok $IDX_FIXED "$N_FIXED"; probe "results/$N_FIXED.weights.pt" "${S}-updates0-grok"
 train_grok $IDX_PLAIN "$N_PLAIN"; probe "results/$N_PLAIN.weights.pt" "${S}-plain-grok"
 T=$(grok_step "results/$N_PLAIN.weights.pt"); echo "[$S] equal-length target = plain grok step = $T"
+# Optional: STOP_AFTER=B ends the run after stages A+B (controls C-E are not started).
+[ "${STOP_AFTER:-}" = B ] && { echo "[$S] STOP_AFTER=B: stages A+B complete, C-E not started"; exit 0; }
 # C
 cont $IDX_FIXED "$N_FIXED" "$T" "results_${S}_cont_ufooff" ufooff; probe "results_${S}_cont_ufooff/$N_FIXED.weights.pt" "${S}-updates0-ufooff-${T}"
 cont $IDX_SCHED "$N_SCHED" "$T" "results_${S}_cont_ufooff" ufooff; probe "results_${S}_cont_ufooff/$N_SCHED.weights.pt" "${S}-scheduled-ufooff-${T}"
