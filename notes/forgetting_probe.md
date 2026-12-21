@@ -211,3 +211,18 @@ Compared with seed 1 (learned 30 / 35, fixed 55 / 150–175, no UFO 75 / 225):
 - **The band is narrow on seed 2.** All six readings lie in 35–55. On seed 1 they spanned 30–225. Whatever seed 1's no-UFO and fixed-UFO networks had, seed 2's do not.
 
 What remains true across both seeds: the learned-UFO network at grok is in the 30–55 band under both tasks; the UFO networks never reach the >100 readings; and the probe separates networks with identical validation accuracy reproducibly. What is now seed-dependent: which treatment is the most robust at grok. Seed 3 decides whether seed 1 or seed 2 is the odd one out, and the release controls on seed 2 (running) decide whether the >400 of control (b) was seed 1's alone.
+
+## Seed 2, control (b): fixed-UFO network released at grok (52k), continued to 81,000 steps
+
+Same protocol as seed 1's control (b): UFO loss switched off at the fixed organizer's grok step, training continued to the plain network's grok step (81,000), then probed. Files `results/seed02/probe_{add,mul}_seed02-updates0-ufooff-81000_*.csv`.
+
+| network (seed 2) | add | mul |
+|---|---|---|
+| fixed UFO at grok (52k) | 35 / 35 / 35 | 40 / 40 / 40 |
+| fixed UFO released, 81k | **100 / 95 / 95** | **>400 / >400 / >400** |
+| no UFO at grok (81k) | 40 / 40 / 40 | 50 / 50 / 50 |
+
+- **The release effect reproduces in direction on seed 2.** Releasing the fixed organizer and training on raised the half-life from 35 to 95–100 under add (about 3×) and from 40 to >400 under mul (>10×). On seed 1 the same control gave >400 / 375 / >400 under add and 225 / 200 / 200 under mul. The magnitudes differ by task between seeds, but on both seeds the released fixed-UFO network is the most robust network of its seed under both tasks — this time by a wide margin over the plain-at-grok network (95–100 vs 40 under add, >400 vs 50 under mul).
+- Prediction 4 ("released fixed most robust on at least one seed, ~55%") held on seed 2 as it did on seed 1; the ">400 on at most one seed" part is task-dependent (seed 2 reaches >400 under mul, not under add). Prediction 10 ("advantage smaller under mul than under add") held on seed 1 and **failed** on seed 2, where mul is where the released network is strongest.
+- The probe-seed triples are again within 5, including the three mul curves which track each other at every probe step (e.g. 300: 87 / 60 / 62, 400: 75 / 51 / 51 — the first probe seed is somewhat slower but the half-life reading is the same).
+- Reading: what differs between seeds is *where the solution starts* (grok-time robustness is seed-dependent and narrow on seed 2), not *what release does* (training on without the organizer, under WD 0.03, consistently lands the fixed-organizer solution in a far more robust region than any grok-time network). The control (b') question — whether the learned organizer's solution also benefits from release — is now running on seed 2; on seed 1 it did not (30 / 30 / 30).
