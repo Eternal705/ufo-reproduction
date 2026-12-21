@@ -157,3 +157,32 @@ Updated four-way (now five-way) comparison of 84k-class networks, add probe, lr/
 - fixed organizer, kept on → 30; removed at grok → >400
 
 Remaining: compatibility-variation probes (mul, divshift) on all of these, and a second training seed.
+
+## Compatibility-variation probes (mul, divshift)
+
+Lehman & Stanley (2611.11020) argue that unified factored representations should resist forgetting only under *compatible* changes — new tasks whose structure the existing representation can host. The add probe above is deliberately incompatible (a different group). `scripts/run_compat_probes.sh` re-probes five networks with two further tasks, lr/10, 400 steps, probe seeds 0/1/2 (`results/compat/`):
+
+- **mul**: x·y mod 97. Same multiplicative group as division (x/y = x·y⁻¹); labels differ for almost every pair, structure is shared. This is the compatible change.
+- **divshift**: x/y + 3 mod 97. I labelled this "most compatible" when writing the script because it is the smallest change to the equation. In the sense that matters for forgetting it is the opposite: every input keeps its structure but gets a new label, so every probe example contradicts the old answer at the output. It is an interference test, not a compatibility test, and the results below say so.
+
+Half-life (first probe step with division val acc < 50%), probe seeds 0/1/2:
+
+| network | add | mul | divshift |
+|---|---|---|---|
+| learned UFO, grok (37k) | 30 / 30 / 30 | 35 / 35 / 35 | 25 / 25 / 25 |
+| fixed UFO, grok (27k) | 55 / 60 / 50 | 150 / 150 / 175 | 30 / 30 / 30 |
+| no UFO, grok (84k) | 75 / 75 / 70 | **225 / 225 / 225** | 20 / 20 / 20 |
+| learned UFO, 84k (on) | 40 / 40 / 40 | 55 / 60 / 55 | 30 / 35 / 30 |
+| fixed UFO, 84k (on) | 30 / 30 / 30 | 40 / 35 / 40 | 20 / 20 / 20 |
+
+Three things come out.
+
+1. **The compatibility condition is visible behaviorally.** Under mul, every network keeps division far longer than under add (the no-UFO network: 225 vs 75; the fixed-UFO network: 150–175 vs 55). Shared group structure slows forgetting, as 2611.11020 predicts. The probe, which never looks inside, can see that mul and division share something that add and division do not.
+
+2. **Under the compatible change the UFO networks still forget faster, and the gap widens.** At grok: no UFO 225 > fixed UFO 150–175 > learned UFO 35. This is the same ordering as under add, with the spread grown from 2.5× to 6×. If UFO-trained representations were more unified and factored, this is the condition in which they should have held on longest. The learned-UFO network at grok also shows a trajectory the others do not: division drops to ~23% by step 50, then *recovers* to ~41% by step 200 before decaying again — the network re-finds part of the division solution inside the mul one, which is what one would expect if the two share structure and the first drop was interference at the output rather than loss of the representation. The fixed-UFO and no-UFO networks under mul decay monotonically.
+
+3. **divshift saturates the probe.** All five networks land at 20–35, the ordering is nearly flat and, if anything, reversed (no UFO 20 < learned 25 < fixed 30). When every example contradicts the old label, the probe measures how fast the output layer can be overwritten, which is roughly the same for every network, and it says nothing about the representation underneath. All five recover to a 5–20% plateau (above the 1% chance level), consistent with the representation surviving while the readout is replaced. A reading of 20 here is not comparable to a reading of 20 under add.
+
+Consequence for the instrument: the probe's reading depends on the probe task at least as much as on the network, and the dependence is not a monotone rescaling (divshift flattens the ordering; mul stretches it). A half-life is only meaningful relative to a stated probe task, and a task that attacks the readout directly is useless as a representation probe. The compatible task (mul) is the most discriminating of the three and should be the default for future runs.
+
+Consequence for the UFO claim (seed 1): under the incompatible change (add), under the compatible change (mul), at grok and at equal training length, the organizer-trained networks lose the original task faster than the plain network. The only condition in which an organizer-trained network was the most robust is the released fixed-UFO network of control (b), which has not yet been probed with mul.
