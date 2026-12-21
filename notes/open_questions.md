@@ -1,0 +1,27 @@
+# Open questions handed to whoever comes next
+
+Written 2026-12-21, after one network seed and one behavioral probe. These are the questions this work *opened* and deliberately does not answer. Each is stated so that it can be picked up from the same stepping stone: the code, weights recipe and probe in this repository.
+
+## 1. Does the forgetting probe measure representation structure, or the geometry of the minimum?
+
+The probe separates three networks that give identical task outputs (half-life 30 / 55 / 75 at lr/10). The ordering matches total training length under weight decay, which is known to set the flatness of the minimum (Mirzadeh et al. 2020) and, after memorization, to move the solution along the zero-loss manifold (Musat 2025). The equal-length control (`scripts/continue_to_step.py`, 84,000 steps for all three) is the first separation. A full answer needs: (a) direct flatness / weight-norm measurements on the same weights, used only for calibration; (b) more network seeds; (c) a second behavioral perturbation that is insensitive to flatness.
+
+## 2. Is a fast-grokked solution a worse solution?
+
+The paper measures how fast a network reaches generalization and does not ask what it reaches. On seed 1 the fastest network (fixed random UFO, 27,000) was not the most robust, and the learned UFO network was the least robust. If this survives equal-length training and more seeds, "organizer accelerates arrival but delivers a brittle solution" is a substantive claim about UFOs, and an instance of a general question: do acceleration methods trade robustness for speed?
+
+## 3. When does a learned organizer beat a fixed random one?
+
+From the authors' own reference data: the learned organizer adds little over a fixed random one in the intercomponent conditions, and is the only thing that helps in intracomponent-MLP. What property of the target activations decides this? The paper does not say.
+
+## 4. Can representation quality be measured behaviorally in a way that is invariant to the training regime?
+
+A structure-independent measure must also be regime-independent, or it will reward whatever training recipe happens to produce flat minima. Either the probe is applied only to regime-matched networks (a protocol), or a perturbation is found whose outcome does not depend on flatness (a better probe). Both are open.
+
+## 5. How does a measure stay honest once it is public?
+
+Any published measure becomes an optimization target. A measure for "quality of the solution" will be gamed by solutions that score well without being good. The only known defense is a measure that keeps changing — generated from a growing, provenance-controlled set of originals rather than a fixed test set. Designing that generator is a separate project.
+
+---
+
+None of these needs a GPU. The whole chain here ran on 2 CPU cores.
