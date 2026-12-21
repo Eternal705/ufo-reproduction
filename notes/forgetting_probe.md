@@ -68,3 +68,20 @@ Still open: whether this is specific to the UFO pressure or to any post-grok tra
 At matched training length (84,000), both UFO-trained networks are about twice as fragile as the network trained without a UFO (half-life 30–40 vs 70–75). Training length does not explain the original ordering: continuing the learned-UFO network helped a little (30 → 40), continuing the fixed-UFO network hurt (55 → 30), and the two converge into the same fragile band. The learned-vs-fixed ordering at grok time therefore reflected how long each had been under the organizer's pressure, not a difference in the organizer.
 
 One confound remains: the no-UFO network has had no post-grok training at all. Two controls are running: (a) the no-UFO network continued to 140,000; (b) the fixed-UFO network continued to 84,000 with the UFO loss switched off once grokked (`continue_to_step.py ... ufooff`, patch in `patches/`). If (a) stays robust and (b) recovers, the fragility is caused by the organizer's pressure.
+
+## Control (b): fixed-UFO network, UFO loss switched off at grok, continued to 84,000 steps
+
+Same run as the fixed-UFO network (experiment index 3, seed 1), identical up to its grok step (27,000); from there the UFO loss is disabled (`ufo_off_after_grok`, `continue_to_step.py ... ufooff`) and ordinary training (same optimizer, same weight decay) continues to 84,000. The transformer therefore spends 57,000 steps *not* under the organizer's pressure. Probe: add task, lr/10, probe seeds 0/1/2 (`results/cont84k_ufooff/`).
+
+| network | trained to | UFO after grok | half-life (probe seeds 0/1/2) | acc @ 200 |
+|---|---|---|---|---|
+| fixed UFO | 27,000 (grok) | — | 55 / 60 / 50 | ~0% |
+| fixed UFO | 84,000 | on | 30 / 30 / 30 | ~0% |
+| **fixed UFO** | **84,000** | **off** | **>400 / 375 / >400** | **~60%** |
+| no UFO | 84,000 (grok) | — | 75 / 75 / 70 | ~0% |
+
+Switching the organizer off after grok does not merely bring the network back to the no-UFO level; it makes it far more robust than anything measured so far. Division accuracy stays above 90% for the first 100 probe steps, decays to about 60% by step 200 and then plateaus there for the rest of the probe (the no-UFO network at grok is at 0% by step 200). The same network, trained the same number of steps with the organizer left on, has a half-life of 30.
+
+Conclusion for the confound: the fragility of UFO-trained networks is caused by the organizer's pressure, not by post-grok training in general. Post-grok training *without* the organizer does the opposite — it makes the solution more robust. This is consistent with the continued-training view (Musat 2025: after memorization, weight decay keeps minimizing norm on the zero-loss manifold; Mirzadeh et al. 2020: flatter minima forget less), and it says the organizer keeps the network away from that flat region.
+
+Caveat: this is still seed 1 only, one probe family (modular addition, lr/10). The learned-UFO analogue of this control (experiment 2 with UFO off after grok) has not been run. Control (a) (no-UFO network continued to 140,000) is in progress and tests whether the no-UFO network also reaches the >400 band with more training.
