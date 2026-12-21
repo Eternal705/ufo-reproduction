@@ -174,6 +174,9 @@ Half-life (first probe step with division val acc < 50%), probe seeds 0/1/2:
 | no UFO, grok (84k) | 75 / 75 / 70 | **225 / 225 / 225** | 20 / 20 / 20 |
 | learned UFO, 84k (on) | 40 / 40 / 40 | 55 / 60 / 55 | 30 / 35 / 30 |
 | fixed UFO, 84k (on) | 30 / 30 / 30 | 40 / 35 / 40 | 20 / 20 / 20 |
+| fixed UFO, 84k, off at grok (control b) | >400 / 375 / >400 | **225 / 200 / 200** | — |
+| learned UFO, 84k, off at grok (control b') | 30 / 30 / 30 | 30 / 30 / 30 | — |
+| no UFO, 140k (control a) | 30 / 25 / 25 | 30 / 30 / 30 | — |
 
 Three things come out.
 
@@ -185,4 +188,6 @@ Three things come out.
 
 Consequence for the instrument: the probe's reading depends on the probe task at least as much as on the network, and the dependence is not a monotone rescaling (divshift flattens the ordering; mul stretches it). A half-life is only meaningful relative to a stated probe task, and a task that attacks the readout directly is useless as a representation probe. The compatible task (mul) is the most discriminating of the three and should be the default for future runs.
 
-Consequence for the UFO claim (seed 1): under the incompatible change (add), under the compatible change (mul), at grok and at equal training length, the organizer-trained networks lose the original task faster than the plain network. The only condition in which an organizer-trained network was the most robust is the released fixed-UFO network of control (b), which has not yet been probed with mul.
+4. **The released networks (added after the first batch).** Under mul the released fixed-UFO network is at 200–225, tied with the no-UFO network at grok and above every other network; the released learned-UFO network and the 140k plain network are at 30, exactly where they were under add. Two readings follow. First, the three networks in the fragile band (learned UFO at grok, learned UFO released, plain 140k) read ~30 under *both* tasks: for them, shared structure buys nothing. Compatibility slows forgetting only for networks that are already in a robust band, which suggests that what the fragile networks lose first is not the division readout but something the mul task would otherwise have been able to reuse. Second, the released fixed-UFO network's advantage over the no-UFO network is large under the incompatible change (>400 vs 75, with a 60% plateau) and absent under the compatible one (200–225 vs 225, both decaying to ~20% by step 400). Whatever release left behind, it protects against an unrelated task more than against a related one — which is not what "a more factored representation of the multiplicative group" would predict, and is more like a general flatness or margin effect. This is the point at which the probe alone stops being able to tell those apart, and a direct flatness measurement on these same weights (used only for calibration) is the next thing to do.
+
+Consequence for the UFO claim (seed 1): under the incompatible change (add), under the compatible change (mul), at grok and at equal training length, the organizer-trained networks lose the original task faster than the plain network. The only condition in which an organizer-trained network was the most robust is the released fixed-UFO network of control (b), and under mul its advantage over the plain network disappears (200–225 vs 225).
