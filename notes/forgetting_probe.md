@@ -191,3 +191,23 @@ Consequence for the instrument: the probe's reading depends on the probe task at
 4. **The released networks (added after the first batch).** Under mul the released fixed-UFO network is at 200–225, tied with the no-UFO network at grok and above every other network; the released learned-UFO network and the 140k plain network are at 30, exactly where they were under add. Two readings follow. First, the three networks in the fragile band (learned UFO at grok, learned UFO released, plain 140k) read ~30 under *both* tasks: for them, shared structure buys nothing. Compatibility slows forgetting only for networks that are already in a robust band, which suggests that what the fragile networks lose first is not the division readout but something the mul task would otherwise have been able to reuse. Second, the released fixed-UFO network's advantage over the no-UFO network is large under the incompatible change (>400 vs 75, with a 60% plateau) and absent under the compatible one (200–225 vs 225, both decaying to ~20% by step 400). Whatever release left behind, it protects against an unrelated task more than against a related one — which is not what "a more factored representation of the multiplicative group" would predict, and is more like a general flatness or margin effect. This is the point at which the probe alone stops being able to tell those apart, and a direct flatness measurement on these same weights (used only for calibration) is the next thing to do.
 
 Consequence for the UFO claim (seed 1): under the incompatible change (add), under the compatible change (mul), at grok and at equal training length, the organizer-trained networks lose the original task faster than the plain network. The only condition in which an organizer-trained network was the most robust is the released fixed-UFO network of control (b), and under mul its advantage over the plain network disappears (200–225 vs 225).
+
+## Seed 2, grok-time networks (add and mul, lr/10, probe seeds 0/1/2)
+
+Grok steps on CPU: learned UFO 35,000 (reference H100 25,000), fixed UFO 52,000 (reference 31,000), no UFO 81,000 (reference 98,000). Pipeline: `scripts/run_seed.sh`; outputs in `results/seed02/`.
+
+| network (seed 2) | grok | add | mul |
+|---|---|---|---|
+| learned UFO | 35k | 55 / 55 / 55 | 40 / 40 / 40 |
+| fixed UFO | 52k | 35 / 35 / 35 | 40 / 40 / 40 |
+| no UFO | 81k | **40 / 40 / 40** | **50 / 50 / 50** |
+
+Compared with seed 1 (learned 30 / 35, fixed 55 / 150–175, no UFO 75 / 225):
+
+- **The main seed-1 finding does not reproduce on seed 2.** The no-UFO network at grok is not the most robust: under add it is 40, between the learned (55) and fixed (35) organizers; under mul it is 50, the highest of the three but by a margin of 10, not the 6× of seed 1. Prediction 1 of `predictions_seed23.md` ("plain most robust, ~85%") failed on this seed.
+- **The learned vs fixed ordering flipped** (seed 1: fixed > learned; seed 2: learned > fixed). This was the link I expected to break. Note that seed 2's fixed organizer also groks slowly (52k), so the random projection it drew seems to be a worse one by both measures.
+- **The compatibility effect shrank to the noise floor.** Under mul every seed-2 network sits at 40–50; the 150–225 readings of seed 1 do not appear. Prediction 7 ("mul longer than add for every network, ~90%") failed for the learned-UFO network (40 < 55).
+- **Probe-seed reproducibility is unchanged**: every triple is identical or within 5. The instrument is stable; the networks differ by seed.
+- **The band is narrow on seed 2.** All six readings lie in 35–55. On seed 1 they spanned 30–225. Whatever seed 1's no-UFO and fixed-UFO networks had, seed 2's do not.
+
+What remains true across both seeds: the learned-UFO network at grok is in the 30–55 band under both tasks; the UFO networks never reach the >100 readings; and the probe separates networks with identical validation accuracy reproducibly. What is now seed-dependent: which treatment is the most robust at grok. Seed 3 decides whether seed 1 or seed 2 is the odd one out, and the release controls on seed 2 (running) decide whether the >400 of control (b) was seed 1's alone.
