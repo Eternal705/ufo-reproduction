@@ -226,3 +226,19 @@ Same protocol as seed 1's control (b): UFO loss switched off at the fixed organi
 - Prediction 4 ("released fixed most robust on at least one seed, ~55%") held on seed 2 as it did on seed 1; the ">400 on at most one seed" part is task-dependent (seed 2 reaches >400 under mul, not under add). Prediction 10 ("advantage smaller under mul than under add") held on seed 1 and **failed** on seed 2, where mul is where the released network is strongest.
 - The probe-seed triples are again within 5, including the three mul curves which track each other at every probe step (e.g. 300: 87 / 60 / 62, 400: 75 / 51 / 51 — the first probe seed is somewhat slower but the half-life reading is the same).
 - Reading: what differs between seeds is *where the solution starts* (grok-time robustness is seed-dependent and narrow on seed 2), not *what release does* (training on without the organizer, under WD 0.03, consistently lands the fixed-organizer solution in a far more robust region than any grok-time network). The control (b') question — whether the learned organizer's solution also benefits from release — is now running on seed 2; on seed 1 it did not (30 / 30 / 30).
+
+## Seed 3, grok-time networks (run in a parallel session; results in `results/seed03/`)
+
+Grok steps on CPU: learned UFO 38,000 (reference 33,000), fixed UFO 44,000 (reference 56,000); no UFO still training (reference 114,000).
+
+| network (seed 3) | grok | add | mul |
+|---|---|---|---|
+| learned UFO | 38k | 20 / 20 / 20 | 20 / 20 / 20 |
+| fixed UFO | 44k | 45 / 45 / 45 | 55 / 60 / 60 |
+| no UFO | — | pending | pending |
+
+- The learned-UFO network at grok is the most fragile reading of the whole study so far (20 under both tasks), and the fixed > learned ordering of seed 1 returns (seed 2 was the flip). Across three seeds the learned-UFO network at grok reads 30 / 55 / 20 under add and 35 / 40 / 20 under mul: always in the fragile band, never above 55.
+- Fixed UFO at grok across seeds: add 55 / 35 / 45, mul 150–175 / 40 / 55–60. The fixed organizer's grok-time robustness is the noisiest quantity in the study.
+- Prediction 7 (mul longer than add for every network) fails again on the learned network (20 = 20); it holds for the fixed network on all three seeds.
+- Probe-seed reproducibility: all triples within 5, as on seeds 1 and 2.
+- Whether the plain network is the most robust at grok on seed 3 (prediction 1, now 1 for 2) is decided when its grok arrives.
