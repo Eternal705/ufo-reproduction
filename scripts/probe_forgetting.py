@@ -6,7 +6,10 @@ settings and no UFO, and record how fast division accuracy decays.
 Only input/output behavior and ordinary gradient training are used.
 
 Usage:
-  python probe_forgetting.py <repo_dir> <weights.pt> <out.csv> [steps] [lr_scale] [seed]
+  python probe_forgetting.py <repo_dir> <weights.pt> <out.csv> [steps] [lr_scale] [seed] [task]
+task (the new thing taught): add (default) = x + y mod 97, a different group structure (additive);
+  mul = x * y mod 97, same multiplicative group as division (compatible);
+  divshift = x / y + 3 mod 97, a minimal variation of the original task (most compatible).
 Evaluation is dense early (every 5 steps up to 100, every 25 up to 400, then every 100).
 """
 import csv, sys
@@ -16,6 +19,7 @@ REPO = Path(sys.argv[1]); WEIGHTS = Path(sys.argv[2]); OUT = Path(sys.argv[3])
 STEPS = int(sys.argv[4]) if len(sys.argv) > 4 else 400
 LR_SCALE = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0
 SEED = int(sys.argv[6]) if len(sys.argv) > 6 else 0
+TASK = sys.argv[7] if len(sys.argv) > 7 else "add"
 def eval_now(step):
     return step <= 100 and step % 5 == 0 or step <= 400 and step % 25 == 0 or step % 100 == 0
 sys.path.insert(0, str(REPO))
@@ -30,8 +34,20 @@ from ufo.training import build_transformer_optimizer, learning_rate, set_learnin
 
 device = torch.device("cpu")
 
+def _inverse(y):
+    return pow(y, MODULUS - 2, MODULUS)
+
+def task_equations(task: str):
+    if task == "add":
+        return [f"{x} + {y} = {(x + y) % MODULUS}" for x in range(MODULUS) for y in range(MODULUS)]
+    if task == "mul":
+        return [f"{x} * {y} = {(x * y) % MODULUS}" for x in range(MODULUS) for y in range(MODULUS)]
+    if task == "divshift":
+        return [f"{x} / {y} = {(x * _inverse(y) + 3) % MODULUS}" for x in range(MODULUS) for y in range(1, MODULUS)]
+    raise SystemExit(f"unknown task {task}")
+
 def addition_data(seed: int):
-    equations = [f"{x} + {y} = {(x + y) % MODULUS}" for x in range(MODULUS) for y in range(MODULUS)]
+    equations = task_equations(TASK)
     np.random.RandomState(seed).shuffle(equations)
     split = round(len(equations) * TRAIN_DATA_PERCENT / 100)
     encoded = torch.stack([encode_equation(e) for e in equations])
@@ -63,7 +79,7 @@ def record(step):
         "source_run": WEIGHTS.stem.replace(".weights", ""),
         "source_grok_step": state["grok_step"],
         "treatment": meta["treatment"], "family": meta["family"], "modality": meta["modality"],
-        "weight_decay": meta["weight_decay"], "probe_seed": SEED, "probe_lr_scale": LR_SCALE, "probe_step": step,
+        "weight_decay": meta["weight_decay"], "probe_seed": SEED, "probe_lr_scale": LR_SCALE, "probe_task": TASK, "probe_step": step,
         "division_val_acc": accuracy(model, division.validation),
         "division_train_acc": accuracy(model, division.train),
         "addition_train_acc": accuracy(model, add_train),
