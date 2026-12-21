@@ -22,7 +22,7 @@ mkdir -p "$RES" "results_${S}_cont" "results_${S}_cont_ufooff"
 train_grok() {  # $1 index  $2 name
   [ -f "results/$2.weights.pt" ] && return 0
   echo "=== [$S] grok-time training index $1 ($2) $(date +%T)"
-  $PY -m ufo.reproduce --output results --device cpu run --index "$1" >> "results/train_${S}.log" 2>&1
+  PYTHONPATH=are-ufos-real $PY -m ufo.reproduce --output results --device cpu run --index "$1" >> "results/train_${S}.log" 2>&1
   [ -f "results/$2.weights.pt" ] || { echo "training $2 did not finish (cap?)"; exit 2; }
 }
 grok_step() { $PY -c "import torch,sys; d=torch.load(sys.argv[1],map_location='cpu',weights_only=False); print(d['grok_step'] or d['step'])" "$1"; }
