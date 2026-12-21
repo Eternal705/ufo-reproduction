@@ -29,7 +29,7 @@ On this seed and condition, the **fixed random organizer grokked faster (27,000)
 | fixed random UFO | 27,000 | 55 / 60 / 50 |
 | no UFO | 84,000 | 75 / 75 / 70 |
 
-The ordering is stable and is the reverse of what "UFOs produce more robust (unified, factored) representations" would predict; it coincides with the ordering of training length. The probe is therefore confounded with how long each network trained under weight decay after converging. Next step: continue the UFO networks to equal total steps and re-probe. See `notes/forgetting_probe.md`.
+The ordering is stable and is the reverse of what "UFOs produce more robust (unified, factored) representations" would predict. **Equal-length control (all three at 84,000 steps): learned UFO 40, fixed UFO 30, no UFO 75.** Training length does not explain it; the UFO-trained networks stay about twice as fragile. Whether the cause is the organizer's pressure specifically, or post-grok training in general, is being separated by two further controls. See `notes/forgetting_probe.md`.
 
 ## Environment
 

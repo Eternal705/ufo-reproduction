@@ -1,5 +1,5 @@
 diff --git a/ufo/training.py b/ufo/training.py
-index c7c547a..664747f 100644
+index c7c547a..3e566e5 100644
 --- a/ufo/training.py
 +++ b/ufo/training.py
 @@ -123,7 +123,35 @@ def write_metrics(path: Path, rows: list[dict[str, object]]) -> None:
@@ -35,11 +35,11 @@ index c7c547a..664747f 100644
 +    torch.save(state, tmp)
 +    tmp.replace(path)
 +
-+def train_experiment(config: ExperimentConfig, output_directory: str | Path = "results", device: str = "auto", max_steps: int | None = None, resume: bool = True, stop_at_grok: bool = True) -> Path:
++def train_experiment(config: ExperimentConfig, output_directory: str | Path = "results", device: str = "auto", max_steps: int | None = None, resume: bool = True, stop_at_grok: bool = True, ufo_off_after_grok: bool = False) -> Path:
      resolved_device = resolve_device(device)
      maximum_steps = config.max_steps if max_steps is None else max_steps
      data = build_data(seed=config.data_seed)
-@@ -139,7 +167,30 @@ def train_experiment(config: ExperimentConfig, output_directory: str | Path = "r
+@@ -139,11 +167,35 @@ def train_experiment(config: ExperimentConfig, output_directory: str | Path = "r
      last_evaluation_step = 0
      latest_lambda = 0.0
      latest_ufo_loss = None
@@ -71,7 +71,13 @@ index c7c547a..664747f 100644
          step += 1
          current_learning_rate = float(optimizer.param_groups[0]["lr"])
          optimizer.zero_grad(set_to_none=True)
-@@ -202,7 +253,10 @@ def train_experiment(config: ExperimentConfig, output_directory: str | Path = "r
+-        eligible = (ufo is not None and (not isinstance(ufo, IntracomponentUFO) or ufo.eligible(len(inputs))))
++        ufo_active = ufo is not None and not (ufo_off_after_grok and grok_step is not None)
++        eligible = (ufo_active and (not isinstance(ufo, IntracomponentUFO) or ufo.eligible(len(inputs))))
+         output = model(inputs, capture=config.modality if eligible else None)
+         task_loss, train_accuracy = task_loss_and_accuracy(output, target)
+         reconstruction = None
+@@ -202,7 +254,10 @@ def train_experiment(config: ExperimentConfig, output_directory: str | Path = "r
                  f"validation_accuracy={validation_accuracy:.2f}"
              )
  
@@ -83,7 +89,7 @@ index c7c547a..664747f 100644
              break
  
      if last_evaluation_step != step:
-@@ -233,4 +287,11 @@ def train_experiment(config: ExperimentConfig, output_directory: str | Path = "r
+@@ -233,4 +288,11 @@ def train_experiment(config: ExperimentConfig, output_directory: str | Path = "r
  
      path = (Path(output_directory) / f"{experiment_name(config)}.csv")
      write_metrics(path, rows)

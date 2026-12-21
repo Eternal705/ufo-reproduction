@@ -54,3 +54,17 @@ To separate them: continue the two UFO networks (without changing their regulari
 Continuing training under the UFO loss made the network **more** fragile, not less. This rules out the simple reading that the probe is a training-length meter (longer → flatter → more robust): at matched length the no-UFO network remains the most robust, and the UFO network lost robustness with more training. The remaining reading is that the organizer's compressibility pressure, which keeps acting after grokking, reduces redundancy in the representation and with it robustness to interference.
 
 Still open: whether this is specific to the UFO pressure or to any post-grok training. Two controls decide it: (a) continue the no-UFO network well past its grok step (e.g. to 140,000) and re-probe; (b) continue a UFO network past grok with the UFO loss switched off. If (a) stays robust and (b) stays robust, the cause is the UFO pressure.
+
+## Equal-training-length control, part 2: all three at 84,000 steps
+
+| network | trained to | half-life (probe seeds 0/1/2) | acc @ 50 |
+|---|---|---|---|
+| learned UFO | 37,000 (grok) | 30 / 30 / 30 | ~25% |
+| learned UFO | 84,000 (continued) | 40 / 40 / 40 | ~38% |
+| fixed UFO | 27,000 (grok) | 55 / 60 / 50 | ~50% |
+| fixed UFO | 84,000 (continued) | 30 / 30 / 30 | ~34% |
+| no UFO | 84,000 (grok) | 75 / 75 / 70 | ~60% |
+
+At matched training length (84,000), both UFO-trained networks are about twice as fragile as the network trained without a UFO (half-life 30–40 vs 70–75). Training length does not explain the original ordering: continuing the learned-UFO network helped a little (30 → 40), continuing the fixed-UFO network hurt (55 → 30), and the two converge into the same fragile band. The learned-vs-fixed ordering at grok time therefore reflected how long each had been under the organizer's pressure, not a difference in the organizer.
+
+One confound remains: the no-UFO network has had no post-grok training at all. Two controls are running: (a) the no-UFO network continued to 140,000; (b) the fixed-UFO network continued to 84,000 with the UFO loss switched off once grokked (`continue_to_step.py ... ufooff`, patch in `patches/`). If (a) stays robust and (b) recovers, the fragility is caused by the organizer's pressure.

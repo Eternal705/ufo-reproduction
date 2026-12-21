@@ -6,3 +6,21 @@ step=   20  div_val= 91.04  div_train= 92.10  add_train=  1.08  add_val=  1.02
 step=   25  div_val= 74.29  div_train= 74.87  add_train=  1.11  add_val=  0.94
 step=   30  div_val= 63.19  div_train= 63.75  add_train=  1.17  add_val=  0.83
 step=   35  div_val= 55.63  div_train= 55.18  add_train=  1.23  add_val=  0.87
+step=   40  div_val= 46.48  div_train= 45.58  add_train=  1.17  add_val=  0.89
+step=   45  div_val= 41.11  div_train= 40.44  add_train=  1.13  add_val=  0.89
+step=   50  div_val= 38.66  div_train= 37.54  add_train=  1.15  add_val=  0.87
+step=   55  div_val= 33.25  div_train= 32.60  add_train=  1.21  add_val=  0.91
+step=   60  div_val= 27.90  div_train= 27.26  add_train=  1.11  add_val=  0.85
+step=   65  div_val= 24.38  div_train= 23.84  add_train=  1.21  add_val=  0.85
+step=   70  div_val= 22.06  div_train= 21.74  add_train=  1.08  add_val=  0.68
+step=   75  div_val= 20.60  div_train= 20.51  add_train=  1.02  add_val=  0.55
+step=   80  div_val= 19.09  div_train= 19.01  add_train=  1.02  add_val=  0.87
+step=   85  div_val= 17.78  div_train= 17.59  add_train=  1.08  add_val=  0.87
+step=   90  div_val= 16.90  div_train= 16.84  add_train=  1.08  add_val=  0.89
+step=   95  div_val= 16.84  div_train= 16.62  add_train=  1.13  add_val=  0.89
+step=  100  div_val= 16.47  div_train= 16.41  add_train=  1.06  add_val=  0.87
+step=  125  div_val= 14.78  div_train= 14.88  add_train=  1.06  add_val=  0.83
+step=  150  div_val= 14.97  div_train= 14.78  add_train=  1.11  add_val=  0.79
+step=  175  div_val= 14.95  div_train= 15.27  add_train=  1.19  add_val=  0.87
+step=  200  div_val= 13.40  div_train= 13.04  add_train=  1.11  add_val=  1.00
+wrote results/cont84k/probe_forgetting_seed01-scheduled-84k_lr0.1.csv
