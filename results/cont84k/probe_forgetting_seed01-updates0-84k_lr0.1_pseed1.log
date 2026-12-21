@@ -14,3 +14,13 @@ step=   60  div_val= 23.78  div_train= 24.57  add_train=  1.13  add_val=  1.04
 step=   65  div_val= 21.03  div_train= 21.65  add_train=  1.17  add_val=  1.02
 step=   70  div_val= 19.31  div_train= 19.82  add_train=  1.04  add_val=  1.17
 step=   75  div_val= 16.73  div_train= 17.44  add_train=  0.96  add_val=  1.00
+step=   80  div_val= 15.21  div_train= 16.15  add_train=  0.85  add_val=  1.17
+step=   85  div_val= 14.50  div_train= 15.36  add_train=  0.94  add_val=  1.17
+step=   90  div_val= 13.34  div_train= 14.26  add_train=  0.91  add_val=  1.13
+step=   95  div_val= 12.48  div_train= 13.38  add_train=  1.08  add_val=  0.98
+step=  100  div_val= 11.28  div_train= 12.67  add_train=  0.98  add_val=  0.94
+step=  125  div_val=  9.69  div_train= 11.49  add_train=  1.30  add_val=  0.81
+step=  150  div_val=  9.51  div_train= 10.37  add_train=  1.11  add_val=  1.02
+step=  175  div_val=  8.96  div_train= 10.03  add_train=  1.23  add_val=  1.00
+step=  200  div_val=  8.38  div_train=  9.13  add_train=  1.28  add_val=  0.91
+wrote results/cont84k/probe_forgetting_seed01-updates0-84k_lr0.1_pseed1.csv

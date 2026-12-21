@@ -40,3 +40,17 @@ The baseline — trained longest, with no organizer — forgets most slowly. For
 2. The UFO pressure itself makes the grokked solution more fragile.
 
 To separate them: continue the two UFO networks (without changing their regularizer) to 84,000 total steps, then re-probe. If the ordering persists, (2) gains support and is a substantive finding about UFOs. If it flips, the probe is a training-length meter and a different perturbation is needed to see representation structure.
+
+## Equal-training-length control, part 1: fixed-UFO network continued to 84,000 steps
+
+`scripts/continue_to_step.py` re-runs experiment 3 from its seed without stopping at grok (identical trajectory to 27,000, then continued under the same UFO loss and weight decay) and exports the weights at 84,000. Same probe (addition, lr/10, probe seeds 0/1/2):
+
+| network | half-life | acc @ 50 |
+|---|---|---|
+| fixed UFO, stopped at grok (27,000) | 55 / 60 / 50 | ~50% |
+| **fixed UFO, continued to 84,000** | **30 / 30 / 30** | ~34% |
+| no UFO, grokked at 84,000 | 75 / 75 / 70 | ~60% |
+
+Continuing training under the UFO loss made the network **more** fragile, not less. This rules out the simple reading that the probe is a training-length meter (longer → flatter → more robust): at matched length the no-UFO network remains the most robust, and the UFO network lost robustness with more training. The remaining reading is that the organizer's compressibility pressure, which keeps acting after grokking, reduces redundancy in the representation and with it robustness to interference.
+
+Still open: whether this is specific to the UFO pressure or to any post-grok training. Two controls decide it: (a) continue the no-UFO network well past its grok step (e.g. to 140,000) and re-probe; (b) continue a UFO network past grok with the UFO loss switched off. If (a) stays robust and (b) stays robust, the cause is the UFO pressure.
