@@ -24,3 +24,11 @@ step=  150  div_val= 45.90  div_train= 52.00  add_train= 17.54  add_val= 14.84
 step=  175  div_val= 46.11  div_train= 52.51  add_train= 20.28  add_val= 18.02
 step=  200  div_val= 45.27  div_train= 50.37  add_train= 23.55  add_val= 21.45
 step=  225  div_val= 43.51  div_train= 49.10  add_train= 25.94  add_val= 23.78
+step=  250  div_val= 41.19  div_train= 47.27  add_train= 29.91  add_val= 26.65
+step=  275  div_val= 37.91  div_train= 44.05  add_train= 32.91  add_val= 29.10
+step=  300  div_val= 34.75  div_train= 40.68  add_train= 36.80  add_val= 31.90
+step=  325  div_val= 31.49  div_train= 36.94  add_train= 41.01  add_val= 34.98
+step=  350  div_val= 28.18  div_train= 32.47  add_train= 45.09  add_val= 38.24
+step=  375  div_val= 24.63  div_train= 28.44  add_train= 49.96  add_val= 42.00
+step=  400  div_val= 21.16  div_train= 24.70  add_train= 56.02  add_val= 47.69
+wrote /home/claude/ufo-reproduction/results/compat/probe_mul_seed01-updates0-grok_lr0.1_pseed0.csv
