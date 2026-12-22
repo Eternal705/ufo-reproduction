@@ -235,13 +235,24 @@ Grok steps on CPU: learned UFO 38,000 (reference 33,000), fixed UFO 44,000 (refe
 |---|---|---|---|
 | learned UFO | 38k | 20 / 20 / 20 | 20 / 20 / 20 |
 | fixed UFO | 44k | 45 / 45 / 45 | 55 / 60 / 60 |
-| no UFO | — | pending | pending |
+| no UFO | 85k | **55 / 65 / 55** | **175 / 175 / 175** |
 
 - The learned-UFO network at grok is the most fragile reading of the whole study so far (20 under both tasks), and the fixed > learned ordering of seed 1 returns (seed 2 was the flip). Across three seeds the learned-UFO network at grok reads 30 / 55 / 20 under add and 35 / 40 / 20 under mul: always in the fragile band, never above 55.
 - Fixed UFO at grok across seeds: add 55 / 35 / 45, mul 150–175 / 40 / 55–60. The fixed organizer's grok-time robustness is the noisiest quantity in the study.
 - Prediction 7 (mul longer than add for every network) fails again on the learned network (20 = 20); it holds for the fixed network on all three seeds.
 - Probe-seed reproducibility: all triples within 5, as on seeds 1 and 2.
-- Whether the plain network is the most robust at grok on seed 3 (prediction 1, now 1 for 2) is decided when its grok arrives.
+- **Seed 3 plain grokked at 85,000 (reference 114,000) and is the most robust network of its seed at grok under both tasks**: add 55–65 vs 45 (fixed) and 20 (learned); mul 175 vs 55–60 and 20. Prediction 1 ("plain most robust at grok") is now 2 for 3 (held on seeds 1 and 3, failed on seed 2). The mul reading of 175 is in seed 1's range (225), so seed 2's narrow 35–55 band, not seed 1's spread, now looks like the odd one out — though with three seeds "odd one out" is a 2-vs-1 vote, not a conclusion.
+- Full ordering at grok, seed 3: plain > fixed > learned under both tasks — the same as seed 1 and as prediction 1's full form (~70%). Across seeds: seed 1 plain > fixed > learned; seed 2 learned > plain > fixed (add) / plain > learned = fixed (mul); seed 3 plain > fixed > learned.
+
+### Grok-time half-lives across all three seeds (add / mul)
+
+| network | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| learned UFO | 30 / 35 | 55 / 40 | 20 / 20 |
+| fixed UFO | 55 / 150–175 | 35 / 40 | 45 / 55–60 |
+| no UFO | 75 / 225 | 40 / 50 | 55–65 / 175 |
+
+The learned-UFO network never exceeds 55 on any seed or task (9 readings, 20–55). The no-UFO network is the most robust on 2 of 3 seeds, with a large mul advantage on those two (225, 175) and none on the third (50).
 
 ## Seed 2, control (b'): learned-UFO network released at grok (35k), continued to 81,000 steps
 
@@ -254,3 +265,14 @@ Grok steps on CPU: learned UFO 38,000 (reference 33,000), fixed UFO 44,000 (refe
 - Releasing the learned organizer again does nothing for robustness (seed 1: 30 → 30; seed 2: 55 → 40). Prediction 5 ("learned released stays in the fragile band, ~80%") held on both seeds.
 - The asymmetry between the two organizers under release is therefore reproduced: same release protocol, same post-release training to the same step, and the fixed-organizer solution ends an order of magnitude more robust than the learned-organizer solution on both seeds (seed 1: >400 vs 30 under add; seed 2: >400 vs 40 under mul, 95–100 vs 40 under add).
 - This is the most consistent UFO-specific finding of the study: what the fixed random organizer builds becomes robust once the organizer is removed; what the learned organizer builds does not.
+
+## Seed 2, equal-length control: learned-UFO network kept on to 81,000 steps
+
+| network (seed 2) | add | mul |
+|---|---|---|
+| learned UFO at grok (35k) | 55 / 55 / 55 | 40 / 40 / 40 |
+| learned UFO kept on, 81k | **35 / 35 / 35** | **35 / 30 / 30** |
+| learned UFO released, 81k | 40 / 40 / 40 | 40 / 40 / 40 |
+
+- Keeping the learned organizer on for 46k more steps makes the network somewhat *more* fragile (55 → 35 under add), as on seed 1 (30 → 40, flat). Prediction 3 (both UFO networks stay in the 30–50 band when kept on) holds so far. The seed-2 learned-UFO network thus reads 55 / 35 / 40 across grok / kept-on / released — all fragile; nothing done to the learned-organizer network has moved it out of the band on either seed.
+- Fixed-UFO kept on to 81k is running.

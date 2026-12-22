@@ -1,0 +1,34 @@
+step=    0  div_val=100.00  div_train=100.00  add_train=  2.74  add_val=  3.44
+step=    5  div_val=100.00  div_train=100.00  add_train=  2.74  add_val=  3.44
+step=   10  div_val= 99.98  div_train=100.00  add_train=  2.74  add_val=  3.46
+step=   15  div_val= 99.46  div_train= 99.53  add_train=  2.70  add_val=  3.42
+step=   20  div_val= 93.86  div_train= 94.54  add_train=  1.66  add_val=  2.04
+step=   25  div_val= 78.16  div_train= 77.94  add_train=  1.47  add_val=  1.93
+step=   30  div_val= 49.46  div_train= 48.95  add_train=  1.34  add_val=  1.79
+step=   35  div_val= 20.34  div_train= 21.18  add_train=  1.49  add_val=  1.51
+step=   40  div_val=  6.79  div_train=  7.71  add_train=  1.11  add_val=  1.34
+step=   45  div_val=  1.63  div_train=  1.98  add_train=  0.98  add_val=  1.17
+step=   50  div_val=  3.72  div_train=  3.87  add_train=  1.32  add_val=  1.08
+step=   55  div_val=  1.80  div_train=  1.78  add_train=  1.00  add_val=  0.72
+step=   60  div_val=  1.14  div_train=  1.10  add_train=  1.15  add_val=  0.91
+step=   65  div_val=  1.63  div_train=  1.50  add_train=  1.15  add_val=  0.87
+step=   70  div_val=  3.35  div_train=  3.29  add_train=  1.15  add_val=  1.00
+step=   75  div_val=  4.57  div_train=  4.53  add_train=  1.40  add_val=  1.25
+step=   80  div_val=  8.63  div_train=  8.81  add_train=  1.45  add_val=  1.42
+step=   85  div_val=  9.79  div_train=  9.45  add_train=  2.36  add_val=  2.87
+step=   90  div_val=  8.61  div_train=  8.87  add_train=  2.55  add_val=  2.81
+step=   95  div_val=  9.92  div_train= 10.14  add_train=  2.70  add_val=  3.00
+step=  100  div_val= 10.27  div_train= 10.78  add_train=  2.85  add_val=  3.23
+step=  125  div_val= 17.14  div_train= 17.10  add_train=  3.02  add_val=  3.44
+step=  150  div_val= 25.19  div_train= 25.69  add_train=  3.76  add_val=  3.97
+step=  175  div_val= 37.65  div_train= 38.25  add_train=  4.04  add_val=  4.57
+step=  200  div_val= 47.49  div_train= 48.86  add_train=  4.76  add_val=  4.72
+step=  225  div_val= 55.80  div_train= 56.85  add_train=  5.46  add_val=  5.16
+step=  250  div_val= 63.49  div_train= 64.80  add_train=  6.12  add_val=  6.01
+step=  275  div_val= 62.35  div_train= 64.26  add_train=  7.67  add_val=  7.55
+step=  300  div_val= 54.98  div_train= 57.39  add_train= 11.18  add_val= 10.73
+step=  325  div_val= 48.58  div_train= 50.92  add_train= 15.52  add_val= 14.88
+step=  350  div_val= 45.94  div_train= 47.57  add_train= 19.49  add_val= 17.96
+step=  375  div_val= 44.33  div_train= 43.99  add_train= 23.24  add_val= 21.55
+step=  400  div_val= 43.60  div_train= 44.80  add_train= 25.87  add_val= 23.74
+wrote /home/claude/ufo-reproduction/results/seed02/probe_mul_seed02-scheduled-81000_lr0.1_pseed1.csv
