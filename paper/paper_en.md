@@ -32,7 +32,7 @@ The contributions are:
 - an independent reproduction on different hardware (CPU), and a re-aggregation of the authors' 144 reference runs;
 - a procedure for a forgetting-based behavioral probe, together with its calibration record.
 
-We do not claim a new principle. That networks of equal accuracy can differ in quality is known; forgetting has been used as a lens on representations before [6, 7, 8]. This note applies that idea to UFOs, with concrete numbers and with the limits of the measurement stated.
+We do not claim a new principle. That networks of equal accuracy can differ in quality is known; forgetting has been used as a lens on representations before [6, 7, 8], including by the same group, whose companion paper reports that unified factored representations forget less when fine-tuned on compatible patterns [3]. That paper motivates our choice of probe; what we add is the application to networks trained with UFOs. This note applies that idea to UFOs, with concrete numbers and with the limits of the measurement stated.
 
 ## 2 Reproduction
 
@@ -311,7 +311,7 @@ Bibliographic details to be verified against the originals before submission.
 
 1. Sheppard, Albalak, Lehman, Stanley. Are UFOs Real? Introducing Unified Factored Organizers. arXiv:2611.11862, 2026.
 2. Kumar, Clune, Lehman, Stanley. Questioning Representational Optimism in Deep Learning: The Fractured Entangled Representation Hypothesis. arXiv:2505.11581, 2025.
-3. Lila Sciences (companion paper discussing the compatibility condition). arXiv:2611.11020, 2026.
+3. Lila Sciences. Unified Factored Representations Resist Catastrophic Forgetting. arXiv:2611.11020, 2026. (Author list to be verified.)
 4. Power, Burda, Edwards, Babuschkin, Misra. Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets. arXiv:2201.02177, 2022.
 5. D'Amour et al. Underspecification Presents Challenges for Credibility in Modern Machine Learning. arXiv:2011.03395, 2020.
 6. Mirzadeh, Farajtabar, Pascanu, Ghasemzadeh. Understanding the Role of Training Regimes in Continual Learning. arXiv:2006.06958, 2020.

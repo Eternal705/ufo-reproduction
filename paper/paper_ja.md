@@ -293,7 +293,7 @@ GPU があれば、回数の問いは数時間で答えが出る見込みであ�
 
 1. Sheppard, Albalak, Lehman, Stanley. Are UFOs Real? Introducing Unified Factored Organizers. [arXiv:2611.11862](https://arxiv.org/abs/2611.11862), 2026.
 2. Kumar, Clune, Lehman, Stanley. Questioning Representational Optimism in Deep Learning: The Fractured Entangled Representation Hypothesis. [arXiv:2505.11581](https://arxiv.org/abs/2505.11581), 2025.
-3. Lila Sciences（互換性の条件を論じた関連稿）。[arXiv:2611.11020](https://arxiv.org/abs/2611.11020), 2026.
+3. Lila Sciences. Unified Factored Representations Resist Catastrophic Forgetting.（著者名は要確認）[arXiv:2611.11020](https://arxiv.org/abs/2611.11020), 2026.
 4. Power, Burda, Edwards, Babuschkin, Misra. Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets. [arXiv:2201.02177](https://arxiv.org/abs/2201.02177), 2022.
 5. D’Amour et al. Underspecification Presents Challenges for Credibility in Modern Machine Learning. [arXiv:2011.03395](https://arxiv.org/abs/2011.03395), 2020.
 6. Mirzadeh, Farajtabar, Pascanu, Ghasemzadeh. Understanding the Role of Training Regimes in Continual Learning. [arXiv:2006.06958](https://arxiv.org/abs/2006.06958), 2020.
