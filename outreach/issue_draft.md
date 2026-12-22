@@ -1,6 +1,6 @@
 <!-- Draft issue for fl97inc/are-ufos-real. NOT posted. Requires the results repository to be public (or the link replaced). -->
 
-**Title:** Independent CPU reproduction (3 seeds) + a behavioral forgetting probe: learned vs fixed-random organizer leave different solutions
+**Title:** Switching off a fixed random UFO at grok made the solution harder to overwrite (3-seed CPU reproduction + behavioral probe)
 
 Thank you for releasing the code and `reference_results.csv` — they made this check possible.
 

@@ -1,4 +1,4 @@
-# UFOs Arrive Faster, but Do They Arrive at the Same Place? An Independent Reproduction and a Calibrated Behavioral Probe
+# Releasing a Fixed Random UFO at Grok Makes the Solution Harder to Overwrite: A Three-Seed Independent Reproduction with a Behavioral Probe
 
 **Yamato Kogure** (independent researcher)
 
@@ -6,19 +6,21 @@
 
 ## Abstract
 
-Unified Factored Organizers (UFOs) accelerate grokking, but a solution reached faster is not necessarily a solution of the same quality. We reproduce the modular-division experiments of Sheppard et al. (arXiv:2611.11862) on a 2-core CPU over three seeds, and compare the resulting networks with a behavioral probe that never inspects internals: a grokked network is fine-tuned on a second task at a reduced learning rate, and we record the number of steps until its division validation accuracy first falls below 50% (the *half-life*).
+Unified Factored Organizers (UFOs) accelerate grokking and are discarded after training. We report that *when* the organizer is removed matters. In a three-seed CPU reproduction of the modular-division experiments of Sheppard et al. (arXiv:2611.11862), switching off a **fixed random** UFO at the grok step and continuing ordinary training made the solution harder to overwrite on all three seeds and under both probe tasks, by a factor of about 1.3 to more than 10. The same release applied to the **learned** organizer produced no gain on the two seeds tested, and networks that kept either organizer stayed easy to overwrite.
 
-We report three observations.
+Robustness is measured with a behavioral probe that never inspects internals: a grokked network is fine-tuned on a second task at a reduced learning rate, and we record the number of steps until its division validation accuracy first falls below 50% (the *half-life*).
 
-1. **The acceleration reproduces.** On all three seeds, networks trained with a UFO grok 1.6–3.1× faster than the network trained without one.
-2. **Solutions obtained with the learned organizer are consistently easy to overwrite.** Their half-life at grok lies between 20 and 55 steps in all nine readings (three seeds, two probe tasks), and neither keeping the organizer on nor removing it and training further changed this on the two seeds tested.
-3. **Solutions obtained with a fixed random organizer become harder to overwrite once the organizer is removed and training continues.** The half-life increased on all three seeds under both probe tasks, by a factor ranging from about 1.3 to more than 10 depending on seed and task.
+Supporting observations:
 
-The statement "the network trained without a UFO is the most robust at grok" held on only two of three seeds, and we do not claim it. The probe is reproducible across probe seeds, but it is a comparator that depends on the choice of probe task and on the thresholding rule, not an absolute scale. The study covers three seeds, one condition and one small network; everything below is reported as an observation in this setting.
+1. **The acceleration reproduces.** On all three seeds, networks trained with a UFO grok 1.6–3.1× faster than the network trained without one. In the authors' reference data for this condition, the fixed random organizer already provides most of that acceleration.
+2. **Solutions obtained with the learned organizer are consistently easy to overwrite.** Their half-life at grok lies between 20 and 55 steps in all nine readings (three seeds, two probe tasks), and neither keeping the organizer on nor releasing it changed this.
+3. **The ordering at grok is seed-dependent.** "The network trained without a UFO is the most robust at grok" held on only two of three seeds, and we do not claim it.
+
+Taken together, in this condition a fixed random organizer that is removed at grok appears favorable on both speed and robustness. We do not know why release helps the fixed organizer and not the learned one; we state hypotheses and the experiments that would test them. The probe is reproducible across probe seeds, but it is a comparator that depends on the probe task and the thresholding rule, not an absolute scale. The study covers three seeds, one condition and one small network; everything below is reported as an observation in this setting.
 
 ## 1 Introduction
 
-The question we ask is whether a network that grokked quickly with a UFO and a network that grokked slowly without one can be told apart from their input–output behavior alone.
+We started from the question of whether a network that grokked quickly with a UFO and a network that grokked slowly without one can be told apart from their input–output behavior alone. The control experiments for that question produced the result in the title: what happens to the solution depends on whether, and when, the organizer is taken away.
 
 Sheppard, Albalak, Lehman and Stanley [1] show that regularizing a transformer's activations with a small autoencoder that has a two-dimensional bottleneck (a UFO) greatly accelerates grokking [4] of modular division (mod 97). The UFO is discarded after training. The authors evaluate the effect by steps-to-grok and by visualizing internal representations.
 
@@ -26,9 +28,9 @@ Two networks that both reach 99% validation accuracy have not necessarily found 
 
 The contributions are:
 
+- a controlled observation that releasing a fixed random organizer at grok makes the solution harder to overwrite, while releasing the learned organizer does not (Section 4.3);
 - an independent reproduction on different hardware (CPU), and a re-aggregation of the authors' 144 reference runs;
-- a procedure for a forgetting-based behavioral probe, together with its calibration record;
-- a controlled observation of how the solutions left by the learned organizer and by a fixed random organizer differ.
+- a procedure for a forgetting-based behavioral probe, together with its calibration record.
 
 We do not claim a new principle. That networks of equal accuracy can differ in quality is known; forgetting has been used as a lens on representations before [6, 7, 8]. This note applies that idea to UFOs, with concrete numbers and with the limits of the measurement stated.
 
