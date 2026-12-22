@@ -1,0 +1,41 @@
+network                     hl_add  hl_mul  auc_add  auc_mul  pr_mlp1  normOut  margin  p0.1acc
+seed01-fixed-grok               55     150    23.82    47.09      1.8       28    10.3     98.8
+seed01-fixed-kepton             30      40     16.8    44.65      2.0       25     9.3     98.4
+seed01-fixed-released          401     200    72.81    55.09     32.7      297    16.2      2.3
+seed01-learned-grok             30      35    18.76     35.9      1.0       27     7.5     96.9
+seed01-learned-kepton           40      55    20.83    45.51      1.0       18    13.7    100.0
+seed01-learned-released         30      30     8.81     19.2     14.0      415    63.3     69.1
+seed01-plain-grok               75     225    33.86    52.31     43.4      528    12.3      0.0
+seed01-plain-long               25      30     8.08    20.82     35.0     1001    42.4      0.0
+seed02-fixed-grok               35      40    15.08    39.93      1.6       28    11.2     96.9
+seed02-fixed-kepton             25      50    13.52    49.33      1.7       28    11.2     99.4
+seed02-fixed-released           95     401    26.17    83.01     34.2      177    31.1     89.6
+seed02-learned-grok             55      40    40.41    43.55      1.1       27    10.8     99.2
+seed02-learned-kepton           35      30     14.2    41.52      1.0       21    12.5    100.0
+seed02-learned-released         40      40    11.07    19.73     19.1      781    41.7      1.0
+seed02-plain-grok               40      50    12.92    27.25     40.9      392    20.0      7.6
+seed02-plain-long               60      55     15.9    26.15     41.8      773    30.6      3.4
+
+Spearman rank correlation with the probe (n networks in brackets)
+measure                      hl_add       hl_mul      auc_add      auc_mul
+step                     -0.04 [16]   +0.02 [16]   -0.24 [16]   -0.16 [16]
+val_loss                 -0.22 [16]   -0.19 [16]   -0.23 [16]   -0.40 [16]
+margin_mean              +0.11 [16]   -0.06 [16]   -0.48 [16]   -0.41 [16]
+margin_min               +0.19 [16]   +0.13 [16]   +0.54 [16]   +0.55 [16]
+margin_over_outnorm      -0.30 [16]   -0.20 [16]   +0.14 [16]   +0.27 [16]
+norm_total               +0.25 [16]   +0.08 [16]   -0.24 [16]   -0.41 [16]
+norm_output              +0.14 [16]   +0.07 [16]   -0.38 [16]   -0.39 [16]
+pr_mlp0                  +0.02 [16]   +0.09 [16]   -0.44 [16]   -0.34 [16]
+pr_mlp1                  +0.39 [16]   +0.44 [16]   -0.07 [16]   -0.03 [16]
+fourier_embed_top5       -0.18 [16]   -0.17 [16]   +0.10 [16]   +0.07 [16]
+fourier_output_top5      -0.08 [16]   -0.07 [16]   -0.26 [16]   -0.01 [16]
+perturb0.05_acc          -0.33 [16]   -0.22 [16]   +0.08 [16]   +0.26 [16]
+perturb0.1_acc           -0.24 [16]   -0.12 [16]   +0.17 [16]   +0.27 [16]
+perturb0.2_acc           -0.19 [16]   -0.15 [16]   +0.29 [16]   +0.34 [16]
+
+probe summaries against each other
+halflife_add   vs auc_add        +0.73 [16]
+halflife_mul   vs auc_mul        +0.74 [16]
+halflife_add   vs halflife_mul   +0.79 [16]
+auc_add        vs auc_mul        +0.77 [16]
+non-monotone curves (re-cross 50% after first crossing): {'seed01-fixed-kepton': (0, 3), 'seed01-fixed-released': (1, 0), 'seed01-learned-kepton': (0, 1), 'seed02-fixed-kepton': (0, 2), 'seed02-learned-kepton': (0, 3)}

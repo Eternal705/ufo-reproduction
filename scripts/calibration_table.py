@@ -17,8 +17,10 @@ def patterns(seed, kind, state, task):
     t = TAG[kind]
     if seed == "01":
         if task == "add":
-            return {"grok": [f"probe_forgetting_seed01-{t}_lr0.1*.csv"],
-                    "kepton": [f"cont84k/probe_forgetting_seed01-{t}-84k_lr0.1*.csv"],
+            # grok-time and kept-on networks were first probed for 200 steps only; calibration/add400 holds
+            # the same probes re-run to 400 steps (identical up to step 200, checked by the half-lives).
+            return {"grok": [f"calibration/add400/probe_add_seed01-{t}-grok_lr0.1*.csv"],
+                    "kepton": [f"calibration/add400/probe_add_seed01-{t}-84k_lr0.1*.csv"],
                     "released": [f"cont84k_ufooff/probe_forgetting_seed01-{t}-ufooff-84k_lr0.1*.csv"],
                     "long": ["cont140k/probe_forgetting_seed01-plain-140k_lr0.1*.csv"]}[state]
         return {"grok": [f"compat/probe_mul_seed01-{t}-grok_lr0.1*.csv"],
