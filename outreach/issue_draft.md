@@ -38,6 +38,6 @@ Three seeds, one condition, one small task; several controls on two seeds only. 
 - Did you try switching the UFO loss off partway through training (rather than only discarding the UFO afterwards)?
 - Would you expect the learned / fixed asymmetry under release from your understanding of how the scheduled organizer co-adapts with the network?
 
-Write-up, scripts, per-run CSVs and pre-registered predictions: `<LINK TO REPOSITORY>`
+Write-up, scripts, per-run CSVs and pre-registered predictions: https://github.com/Eternal705/ufo-reproduction (paper: `paper/paper_en.md`)
 
 Disclosure: the experiments and write-up were done with an AI assistant (Claude); I am responsible for the content.

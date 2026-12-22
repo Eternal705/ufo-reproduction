@@ -287,7 +287,7 @@ With a GPU, the "more runs" questions should be answerable in hours. The scripts
 
 ## Reproducibility
 
-Every number can be recomputed from the CSV files in the repository `Eternal705/ufo-reproduction` with `scripts/halflife.py`.
+Every number can be recomputed from the CSV files in the repository https://github.com/Eternal705/ufo-reproduction with `scripts/halflife.py`.
 
 - `scripts/run_seed.sh` runs all stages for one seed (training, probes, controls) and resumes with the same command after an interruption.
 - `scripts/probe_forgetting.py` is the probe.
