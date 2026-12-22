@@ -6,14 +6,14 @@
 
 ## Abstract
 
-Unified Factored Organizers (UFOs) accelerate grokking and are discarded after training. We report that *when* the organizer is removed matters. In a three-seed CPU reproduction of the modular-division experiments of Sheppard et al. (arXiv:2611.11862), switching off a **fixed random** UFO at the grok step and continuing ordinary training made the solution harder to overwrite on all three seeds and under both probe tasks, by a factor of about 1.3 to more than 10. The same release applied to the **learned** organizer produced no gain on the two seeds tested, and networks that kept either organizer stayed easy to overwrite.
+Unified Factored Organizers (UFOs) accelerate grokking and are discarded after training. We report that *when* the organizer is removed matters. In a three-seed CPU reproduction of the modular-division experiments of Sheppard et al. (arXiv:2611.11862), switching off a **fixed random** UFO at the grok step and continuing ordinary training made the solution harder to overwrite on all three seeds and under both probe tasks, by a factor of about 1.3 to more than 10. The same release applied to the **learned** organizer produced no gain on the two seeds tested. The result holds under two summaries of the forgetting curve (half-life and area under the curve).
 
 Robustness is measured with a behavioral probe that never inspects internals: a grokked network is fine-tuned on a second task at a reduced learning rate, and we record the number of steps until its division validation accuracy first falls below 50% (the *half-life*).
 
 Supporting observations:
 
 1. **The acceleration reproduces.** On all three seeds, networks trained with a UFO grok 1.6–3.1× faster than the network trained without one. In the authors' reference data for this condition, the fixed random organizer already provides most of that acceleration.
-2. **Solutions obtained with the learned organizer are consistently easy to overwrite.** Their half-life at grok lies between 20 and 55 steps in all nine readings (three seeds, two probe tasks), and neither keeping the organizer on nor releasing it changed this.
+2. **Solutions obtained with the learned organizer are consistently easy to overwrite.** Their half-life at grok lies between 20 and 55 steps in all nine readings (three seeds, two probe tasks), and neither keeping the organizer on nor releasing it moved them into the robust range.
 3. **The ordering at grok is seed-dependent.** "The network trained without a UFO is the most robust at grok" held on only two of three seeds, and we do not claim it.
 
 Taken together, in this condition a fixed random organizer that is removed at grok appears favorable on both speed and robustness. We do not know why release helps the fixed organizer and not the learned one; we state hypotheses and the experiments that would test them. The probe is reproducible across probe seeds, but it is a comparator that depends on the probe task and the thresholding rule, not an absolute scale. The study covers three seeds, one condition and one small network; everything below is reported as an observation in this setting.
@@ -202,7 +202,7 @@ The rule "first step below 50%" is fragile when accuracy hovers near the thresho
 | 200 | 51% | 53% | 52% |
 | 400 | 24% | 24% | 24% |
 
-Accuracy dips to about 50% at step 50, recovers to about 60%, and falls below 50% again near step 225. Whether the dip happened to touch the threshold decided the reading. What split was the metric, not the network. Half-lives should be reported together with the curves, and non-monotone curves should be flagged. We did not compute a second summary such as the area under the accuracy curve.
+Accuracy dips to about 50% at step 50, recovers to about 60%, and falls below 50% again near step 225. Whether the dip happened to touch the threshold decided the reading. What split was the metric, not the network. This is not an isolated case. Of the 96 curves on seeds 1 and 2, 10 re-cross 50% after their first crossing, in five networks: every network that kept its organizer, under mul (9 curves), and one curve of the seed-1 released fixed-UFO network under add. Half-lives should be reported together with a threshold-free summary (Section 5.5), and non-monotone curves should be flagged.
 
 ### 5.4 Relation to weight norm
 
@@ -220,6 +220,31 @@ Half-life is not ordered by weight norm alone. We looked at weights only as a co
 
 The networks with the smallest and the largest norm are both easy to overwrite; one in between is the most robust. The probe is not simply a logit-scale meter, but we have not identified what it measures.
 
+### 5.5 A second summary, and what the probe does not track
+
+We computed the area under the curve (AUC: mean division validation accuracy over the 400 probe steps) for the 16 networks of seeds 1 and 2, and compared both summaries with measures taken from inside the networks. Looking inside is not part of the probe; it is done once here to ask what the probe's reading corresponds to. Details are in `notes/calibration.md`.
+
+**Table 9. Half-life and AUC (add / mul), seeds 1 and 2.**
+
+| network | seed 1 half-life | seed 1 AUC | seed 2 half-life | seed 2 AUC |
+|---|---|---|---|---|
+| learned UFO, at grok | 30 / 35 | 19 / 36 | 55 / 40 | 40 / 44 |
+| learned UFO, kept on | 40 / 55 | 21 / 46 | 35 / 30 | 14 / 42 |
+| learned UFO, released | 30 / 30 | 9 / 19 | 40 / 40 | 11 / 20 |
+| fixed UFO, at grok | 55 / 150 | 24 / 47 | 35 / 40 | 15 / 40 |
+| fixed UFO, kept on | 30 / 40 | 17 / 45 | 25 / 50 | 14 / 49 |
+| fixed UFO, released | >400 / 200 | 73 / 55 | 95 / >400 | 26 / 83 |
+| no UFO, at grok | 75 / 225 | 34 / 52 | 40 / 50 | 13 / 27 |
+| no UFO, +56,000 steps | 25 / 30 | 8 / 21 | 60 / 55 | 16 / 26 |
+
+Half-lives are medians over probe seeds. Three points follow.
+
+- **The release result holds under both summaries.** Releasing the fixed organizer raised AUC in all four seed × task cases (24 → 73, 47 → 55, 15 → 26, 40 → 83). Releasing the learned organizer lowered it in all four (19 → 9, 36 → 19, 40 → 11, 44 → 20).
+- **"Networks that keep their organizer are easy to overwrite" is threshold-dependent under mul.** These networks fall below 50% early but then hold at roughly 40–60%, so their AUC under mul (42–49) is close to that of the seed-1 no-UFO network at grok (52) and above the released learned-UFO and long-trained no-UFO networks (19–26). Under add they are low by both summaries (14–21). Half-life and AUC agree only moderately overall (Spearman +0.73 under add, +0.74 under mul).
+- **None of the internal measures we tried explains the probe.** Across the 16 networks, the rank correlation of half-life or AUC with training steps, mean answer-logit margin, weight norm, effective dimension of the MLP activations, Fourier concentration of the number embeddings, and accuracy after random weight perturbation never exceeds 0.55 in magnitude; with 16 networks, values below about 0.5 are not distinguishable from zero. In particular, flatness in weight space does not predict resistance to forgetting: the networks most tolerant of a 10% random weight perturbation (98–100% accuracy) are those with the organizer still on, while the most robust network of seed 1 (released fixed UFO) drops to 2% under the same perturbation.
+
+One internal observation bears on the hypotheses of Section 6.2. In linear CKA of last-layer MLP activations, the released fixed-UFO network resembles the no-UFO network of the same seed (0.60 and 0.64), whereas the released learned-UFO network does not (0.26 and 0.09).
+
 ## 6 Discussion
 
 We separate observations from interpretation.
@@ -227,7 +252,7 @@ We separate observations from interpretation.
 ### 6.1 What can be stated as observation
 
 - **Speed of grokking does not tell us how easily the solution is overwritten.** Networks with the same validation accuracy differed by more than a factor of 20 in half-life.
-- **Solutions from the learned organizer were in the easy-to-overwrite band under every condition tried**: at grok (three seeds), kept on (two seeds) and released (two seeds), half-lives were 20–55.
+- **Solutions from the learned organizer were in the easy-to-overwrite band under every condition tried**: at grok (three seeds), kept on (two seeds) and released (two seeds), half-lives were 20–55. By AUC they are mid-range under mul while the organizer is present (36–46) and lowest after release (19–20); in no case do they reach the range of the released fixed-UFO networks.
 - **Solutions from the fixed random organizer are easy to overwrite while the organizer is present and become harder to overwrite once it is removed.** The direction agrees on three seeds; the magnitude does not.
 - **The ordering at grok depends on the seed.** Comparing network quality on a single seed is misleading. After seed 1 alone, this study itself was close to concluding that the no-UFO network is the most robust.
 
@@ -237,7 +262,7 @@ Taken together with the re-aggregated reference data (Section 2.1), in this cond
 
 The following are readings that the data did not show directly and that further experiments can test.
 
-- **Co-adaptation.** The learned organizer changes together with the network, so the network's solution takes a shape fitted to the organizer and is not tidied up when the organizer is removed. A fixed random organizer is a constraint unrelated to the network, so once it is removed weight decay can reorganize the solution. The post-release weight norms on seed 1 (learned 435, fixed 321) do not contradict this, but they are one seed.
+- **Co-adaptation.** The learned organizer changes together with the network, so the network's solution takes a shape fitted to the organizer and is not tidied up when the organizer is removed. A fixed random organizer is a constraint unrelated to the network, so once it is removed weight decay can reorganize the solution. The CKA observation of Section 5.5 is consistent with this on two seeds: after release the fixed-organizer network moves into the same family of representations as the no-UFO network of its seed, and the learned-organizer network does not. It is not a test of the hypothesis.
 - **Scaffold.** The constraint of the fixed organizer works not as a destination but as a scaffold that is meant to be taken away.
 - **Discrimination.** A robust solution distinguishes a change that is consistent with the original task (mul) from one that is not (add); a fragile solution does not. For the no-UFO network, mul lasted about three times longer than add on two seeds, but for the released fixed-UFO network this ratio reverses from seed to seed, so support is weak. The relation to the compatibility condition discussed in a companion paper from the same group [3] is left for future work.
 
@@ -245,7 +270,7 @@ The following are readings that the data did not show directly and that further 
 
 Of the predictions written before the seed-2 and seed-3 results, those that could be scored are listed below. Of the four predictions held with 80–90% confidence, only one held fully.
 
-**Table 9. Predictions and outcomes.**
+**Table 10. Predictions and outcomes.**
 
 | prediction (confidence) | outcome |
 |---|---|
@@ -268,7 +293,8 @@ These results are observations in a small setting and do not refute the claims o
 - **One condition.** Intercomponent / MLP at weight decay 0.03. Attention-targeted conditions and the no-weight-decay regime were not examined.
 - **One task, a small network.** Modular division mod 97 with a small transformer.
 - **Resistance to forgetting is not "unified factored representation" itself.** Half-life can depend on properties other than representational structure, such as flatness or margin. We did not examine how our readings correspond to the internal properties the authors study.
-- **One probe configuration.** Learning rate 1e-4, 400 steps, 50% threshold. We did not test whether the orderings survive changes to these.
+- **One probe configuration.** Learning rate 1e-4, 400 steps. We compared two summaries of the curves (Section 5.5) but did not vary the learning rate or the probe length.
+- **We do not know what the probe measures.** It is not a proxy for any of the internal measures we tried (Section 5.5).
 - **The literature search was not exhaustive.** We found no prior work comparing UFO-trained networks by forgetting, but cannot say that none exists.
 
 ## 8 Next experiments
@@ -281,9 +307,9 @@ We separate questions that more runs can answer from questions that need a diffe
 | What is the distribution of the release gain? | fixed and learned release on the same seeds | more runs |
 | Is co-adaptation the cause of the asymmetry? | freeze the learned organizer partway, then release; does it gain like the fixed one? | hypothesis test |
 | Does the timing of release matter? | release before, at, and after grok | hypothesis test |
-| What does the probe measure? | compare half-life with flatness, representational similarity and local intrinsic dimension on the saved weights | calibration |
+| What does the probe measure? | a first comparison (Section 5.5) found no proxy among margin, norm, flatness and effective dimension; next: Hessian-based sharpness, local intrinsic dimension, per-layer analysis | calibration |
 | Does it hold in other conditions? | attention conditions, intracomponent conditions, no weight decay | generalization |
-| Is the metric stable? | report area under the curve; vary learning rate and threshold | calibration |
+| Is the metric stable? | AUC added for seeds 1 and 2 (Section 5.5); still to do: seed 3, and varying learning rate and probe length | calibration |
 
 With a GPU, the "more runs" questions should be answerable in hours. The scripts accompanying this note run the same stages for any seed index.
 
@@ -297,7 +323,7 @@ Every number can be recomputed from the CSV files in the repository https://gith
 - `notes/forgetting_probe.md` is the record in the order the experiments were run, including interpretations that were wrong and the controls that overturned them.
 - `notes/predictions_seed23.md` contains the pre-registered predictions.
 
-Trained weights are not included in the repository; where they will be published is undecided.
+Trained weights for seeds 1 and 2 (16 checkpoints, about 2 MB each) are in `weights/`. `scripts/calibrate_probe.py` and `scripts/calibration_table.py` reproduce Section 5.5.
 
 ## Acknowledgments and use of AI
 
