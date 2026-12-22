@@ -278,3 +278,41 @@ The learned-UFO network never exceeds 55 on any seed or task (9 readings, 20–5
 - **Fixed-UFO kept on to 81k: add 25 / 25 / 25; mul 50 / 50 / 225.** Under add the kept-on fixed network is the most fragile reading of seed 2 (grok 35 → 25), as on seed 1 (55 → 30). Prediction 3 holds on both seeds for both organizers.
 - **Instrument note — the mul 225 is a first-crossing artifact, not a disagreement between probe seeds.** The three mul curves are almost identical at every probe step (step 50: 49 / 50 / 53; step 100: 61 / 61 / 62; step 400: 24 / 24 / 24). The curve dips to ~50% at step 50, recovers to ~60% by step 100, and crosses 50% for good near step 225. Probe seeds 0 and 1 happened to touch 49–50 at the dip and seed 2 touched 53, so the "first step below 50%" reading splits 50 / 50 / 225 while the curves agree. This is the first case in the study where the half-life reading is not reproducible across probe seeds, and it is the metric, not the network, that is unstable: a curve hovering at the threshold makes the first-crossing rule fragile. For the paper, the half-life should be reported alongside the full curves (or with a second summary such as the area under the division-accuracy curve over 400 steps, which is unaffected by this), and non-monotone curves should be flagged. The honest reading for this network under mul is "about 50, with a non-monotone decay".
 - The seed-2 fixed-UFO network now reads grok 35 / 40, kept on 25 / ~50, released 95–100 / >400 (add / mul): the release effect on seed 2 is large relative to both the grok-time and the kept-on network.
+
+## Seed 2, control (a): no-UFO network continued to 137,000 steps
+
+| network (seed 2) | add | mul |
+|---|---|---|
+| no UFO at grok (81k) | 40 / 40 / 40 | 50 / 50 / 50 |
+| no UFO, 137k | **60 / 60 / 65** | **55 / 55 / 55** |
+
+- **Prediction 6 ("plain continued 56k past grok becomes fragile, <=40, on both seeds, ~80%") failed on seed 2.** On seed 1 the same control dropped from 75 to 25–30; on seed 2 it rose slightly, from 40 to 60–65 under add, and stayed flat under mul. "Long plain training makes the network fragile" is a seed-1 observation, not a finding.
+- Consequence for the reading of the release controls: on seed 1 the released fixed network (>400) was contrasted with a plain network that long training had made fragile (25–30). On seed 2 the contrast is with a plain network that stays at 55–65, and the released fixed network (95–100 add, >400 mul) is still clearly above it. The release effect does not depend on plain training degrading.
+- The mul curves are non-monotone (dip to ~8% at step 75, partial recovery to ~20% by step 400); the half-life is unaffected here because the first crossing is unambiguous.
+
+## Seed 3, control (b): fixed-UFO network released at grok (44k), continued to 85,000 steps
+
+Run in the parallel session with `STOP_AFTER=C_FIXED`.
+
+| network (seed 3) | add | mul |
+|---|---|---|
+| fixed UFO at grok (44k) | 45 / 45 / 45 | 55 / 60 / 60 |
+| fixed UFO released, 85k | **125 / 125 / 125** | **150 / 150 / 150** |
+| no UFO at grok (85k) | 55 / 65 / 55 | 175 / 175 / 175 |
+
+- The release effect reproduces in direction on the third seed: about 2.8x under add and 2.5x under mul relative to the same network at grok.
+- It is the smallest of the three seeds, and under mul the released network (150) does **not** beat the no-UFO network at grok (175). It is the most robust network of its seed under add only.
+
+### Release of the fixed organizer across all three seeds (add / mul)
+
+| | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|
+| fixed UFO at grok | 55 / 150–175 | 35 / 40 | 45 / 55–60 |
+| fixed UFO released | >400 / 200–225 | 95–100 / >400 | 125 / 150 |
+| gain | >7x / ~1.3x | ~2.8x / >10x | ~2.8x / ~2.5x |
+| no UFO at grok | 75 / 225 | 40 / 50 | 55–65 / 175 |
+| released fixed is most robust of seed? | add yes, mul tie | yes, yes | add yes, mul no |
+
+What holds on all three seeds: release raises the fixed-organizer network's half-life under both tasks, and makes it the most robust network of its seed under add. What does not hold: the size of the gain (1.3x to >10x), which task shows it most, and superiority under mul. The learned-organizer release, run on seeds 1 and 2 only, gave no gain on either.
+
+Predictions scored (`predictions_seed23.md`): 1 held 2/3 seeds; 3 held; 4 held (most robust on >=1 seed; >400 on seed 2 under mul only); 5 held; 6 failed on seed 2; 7 failed (learned network on seeds 2 and 3); 10 failed on seed 2.
