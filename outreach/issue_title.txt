@@ -1,0 +1,1 @@
+Switching off a fixed random UFO at grok made the solution harder to overwrite (3-seed CPU reproduction + behavioral probe)

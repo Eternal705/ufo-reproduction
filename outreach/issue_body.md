@@ -1,8 +1,6 @@
-**Title:** Switching off a fixed random UFO at grok made the solution harder to overwrite (3-seed CPU reproduction + behavioral probe)
-
 Thank you for releasing the code and `reference_results.csv` — they made this check possible.
 
-I re-ran the intercomponent / MLP condition (WD 0.03) on a 2-core CPU for seeds 1–3 with the training dynamics unchanged (only checkpoint/resume and weight export added), and then compared the grokked networks with a probe that does not inspect internals: fine-tune on a second task (add or mul mod 97) at lr/10 without a UFO, and record the step at which division validation accuracy first drops below 50% ("half-life"), over three probe seeds.
+I re-ran the intercomponent / MLP condition (WD 0.03) on a 2-core CPU for seeds 1–3 with the training dynamics unchanged (only checkpoint/resume and weight export added), and then compared the grokked networks with a probe that does not inspect internals: fine-tune on a second task (add or mul mod 97) at lr/10 without a UFO, and record the step at which division validation accuracy first drops below 50% ("half-life"), over three probe seeds. The probe follows the idea of your companion paper on UFR and catastrophic forgetting (arXiv:2611.11020), applied here to UFO-trained networks.
 
 **What reproduced**
 
