@@ -296,4 +296,4 @@ GPU があれば、回数の問いは数時間で答えが出る見込みであ�
 5. D’Amour et al. Underspecification Presents Challenges for Credibility in Modern Machine Learning. [arXiv:2011.03395](https://arxiv.org/abs/2011.03395), 2020.
 6. Mirzadeh, Farajtabar, Pascanu, Ghasemzadeh. Understanding the Role of Training Regimes in Continual Learning. [arXiv:2006.06958](https://arxiv.org/abs/2006.06958), 2020.
 7. Davari, Asadi, Mudur, Aljundi, Belilovsky. Probing Representation Forgetting in Supervised and Unsupervised Continual Learning. [arXiv:2203.13381](https://arxiv.org/abs/2203.13381), 2022.
-8. Yong, Ong, Chan. Erased, but Not Gone. [arXiv:2606.25001](https://arxiv.org/abs/2606.25001), 2026.
+8. Yong, Ong, Chan. Erased, but Not Gone: Output Forgetting Is Not True Forgetting. [arXiv:2606.25001](https://arxiv.org/abs/2606.25001), 2026.
