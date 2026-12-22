@@ -5,6 +5,8 @@ Companion code: [`fl97inc/are-ufos-real`](https://github.com/fl97inc/are-ufos-re
 
 This repository records an independent re-run of the paper's grokking experiments on **commodity CPU hardware**, plus a re-analysis of the authors' own reference data. It is a small, honest, provenance-first replication: one seed at a time, every number traceable to a run log.
 
+**Summary for the authors:** [fl97inc/are-ufos-real#1](https://github.com/fl97inc/are-ufos-real/issues/1) · **Write-up:** [`paper/paper_en.md`](paper/paper_en.md) ([日本語](paper/paper_ja.md))
+
 ## Status
 
 | # | experiment | reference (H100) | this repo (CPU) |
